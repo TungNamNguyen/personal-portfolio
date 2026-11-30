@@ -1,3 +1,6 @@
+import { useState } from "react";
+import type { MouseEvent } from "react";
+
 /**
  * Hands the reader the PDF without an `application/pdf` response ever crossing
  * the network.
@@ -26,4 +29,27 @@ export async function downloadResume(filename: string) {
   // the click only queues the download. A minute is far longer than that takes
   // and still bounds how long the blob sits in memory.
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+/** Shared click handler and pending state for every resume download button. */
+export function useResumeDownload(resumeUrl: string) {
+  const [preparing, setPreparing] = useState(false);
+  const filename = resumeUrl.split("/").pop() || "resume.pdf";
+
+  const onResumeClick = async (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (preparing) return;
+
+    setPreparing(true);
+    try {
+      await downloadResume(filename);
+    } catch {
+      window.location.href = resumeUrl;
+    } finally {
+      setPreparing(false);
+    }
+  };
+
+  return { filename, preparing, onResumeClick };
 }
