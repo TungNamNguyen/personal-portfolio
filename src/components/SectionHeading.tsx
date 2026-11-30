@@ -2,20 +2,24 @@ import type { ReactNode } from "react";
 
 type Props = {
   children: ReactNode;
+  subtitle?: ReactNode;
 };
 
 /**
- * One heading style for every top-level section.
- *
- * Deliberately heading-only. A lead-in paragraph used to be supported, but just
- * one of the five sections ever carried one, which made that section read as
- * the important one rather than simply the first.
+ * Centered section heading adapted from the Figma template using the
+ * portfolio's slate/blue typography scale.
  */
-export default function SectionHeading({ children }: Props) {
+export default function SectionHeading({ children, subtitle }: Props) {
   return (
-    <div className="flex items-center gap-4">
-      <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight shrink-0">{children}</h2>
-      <div className="h-px bg-slate-200 dark:bg-slate-700 flex-1"></div>
+    <div className="text-center mb-12 sm:mb-16 space-y-3">
+      <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">
+        {children}
+      </h2>
+      {subtitle && (
+        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+          {subtitle}
+        </p>
+      )}
     </div>
   );
 }
