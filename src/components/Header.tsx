@@ -1,22 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Download, LoaderCircle, Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
-import { NAV_ITEMS } from "../constants";
+import { NAV_ITEMS, SITE } from "../constants";
+import { useResumeDownload } from "../resumeDownload";
 import { useLang } from "../i18n";
 
 const linkClass =
-  "rounded-sm transition-colors hover:text-slate-900 dark:hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900";
+  "rounded-sm transition-colors hover:text-blue-600 dark:hover:text-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900";
 
 /** Highlights whichever section currently occupies the top of the viewport. */
 function useActiveSection() {
-  const [active, setActive] = useState(NAV_ITEMS[0].id);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
+    const ids = ["home", ...NAV_ITEMS.map((item) => item.id)];
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -24,10 +26,11 @@ function useActiveSection() {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) setActive(visible[0].target.id);
+        if (visible.length > 0) {
+          const topId = visible[0].target.id;
+          setActive(topId === "home" ? "" : topId);
+        }
       },
-      // Trims the sticky header off the top and most of the viewport off the
-      // bottom, so "active" means "just below the header".
       { rootMargin: "-80px 0px -70% 0px", threshold: 0 }
     );
 
@@ -40,13 +43,22 @@ function useActiveSection() {
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const activeSection = useActiveSection();
   const reduceMotion = useReducedMotion();
   const { t, ui } = useLang();
+  const { filename, preparing, onResumeClick } = useResumeDownload(SITE.resumeUrl);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
 
   const closeMenu = () => setIsMobileMenuOpen(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 50);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Escape to close, and return focus to the button that opened the menu.
   useEffect(() => {
@@ -78,31 +90,22 @@ export default function Header() {
   }, [isMobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 transition-colors duration-300">
-      {/*
-        Three zones on one grid rather than two on a flex row. The outer columns
-        are equal, so the nav sits on the page's centre line instead of being
-        shoved against the controls with a void where the short logo leaves off.
-        With the nav hidden its column collapses and the same grid still holds
-        the logo left and the controls right — provided each zone names its own
-        column, since auto-placement would otherwise slide the controls into the
-        middle track the moment the nav stops rendering.
-      */}
-      <div className="max-w-5xl mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-6 py-4">
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        isScrolled || isMobileMenuOpen
+          ? "bg-slate-50/85 dark:bg-slate-900/85 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800 shadow-sm"
+          : "bg-transparent border-b border-transparent"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4 px-4 sm:px-6 py-3.5">
         <a
-          href="#about"
-          className={`col-start-1 justify-self-start flex items-center gap-2 font-mono font-bold text-lg tracking-tighter text-slate-900 dark:text-white ${linkClass}`}
+          href="#home"
+          className={`lg:col-start-1 lg:justify-self-start font-sans font-semibold text-lg tracking-tight text-slate-900 dark:text-white shrink-0 ${linkClass}`}
         >
-          <span>TN.</span>
+          {SITE.name}
         </a>
 
-        {/*
-          Held back to `lg`. At `md` the six links, the language control and the
-          theme control together overrun the container: in English the theme
-          switch was clipped by the right edge, and in Vietnamese every label
-          broke onto a second line.
-        */}
-        <nav className="col-start-2 hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-400">
+        <nav className="lg:col-start-2 hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
@@ -110,7 +113,7 @@ export default function Header() {
               aria-current={activeSection === item.id ? "true" : undefined}
               className={`${linkClass} ${
                 activeSection === item.id
-                  ? "text-blue-600 dark:text-blue-400"
+                  ? "text-blue-600 dark:text-blue-400 font-semibold"
                   : ""
               }`}
             >
@@ -119,19 +122,41 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* One cluster for both breakpoints — only the menu button comes and goes. */}
-        <div className="col-start-3 justify-self-end flex items-center gap-2">
+        <div className="lg:col-start-3 lg:justify-self-end flex items-center gap-2 shrink-0">
           <LanguageToggle />
           <ThemeToggle />
+
+          {SITE.resumeUrl && (
+            <a
+              href={SITE.resumeUrl}
+              download={filename}
+              type="application/pdf"
+              onClick={onResumeClick}
+              aria-busy={preparing}
+              aria-label={preparing ? ui.preparingResume : ui.downloadResume}
+              className={`hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-sm font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-offset-slate-900 ${
+                preparing ? "cursor-wait" : ""
+              }`}
+            >
+              {preparing ? (
+                <LoaderCircle size={14} aria-hidden="true" className="animate-spin" />
+              ) : (
+                <Download size={14} aria-hidden="true" />
+              )}
+              <span>{ui.resume}</span>
+            </a>
+          )}
+
           <button
             ref={toggleButtonRef}
+            type="button"
             onClick={() => setIsMobileMenuOpen((open) => !open)}
-            className={`lg:hidden flex h-8 w-8 items-center justify-center text-slate-600 dark:text-slate-400 ${linkClass}`}
+            className="lg:hidden flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-offset-slate-900"
             aria-label={isMobileMenuOpen ? ui.closeMenu : ui.openMenu}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav"
           >
-            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
@@ -146,24 +171,45 @@ export default function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={reduceMotion ? { duration: 0 } : undefined}
-            className="lg:hidden overflow-hidden bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700"
+            className="lg:hidden overflow-hidden bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800"
           >
-            <nav className="flex flex-col px-4 sm:px-6 py-4 space-y-4 text-sm font-medium text-slate-600 dark:text-slate-400">
+            <nav className="flex flex-col px-4 sm:px-6 py-4 space-y-3 text-sm font-medium text-slate-600 dark:text-slate-300">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={closeMenu}
                   aria-current={activeSection === item.id ? "true" : undefined}
-                  className={`${linkClass} ${
+                  className={`py-1 ${linkClass} ${
                     activeSection === item.id
-                      ? "text-blue-600 dark:text-blue-400"
+                      ? "text-blue-600 dark:text-blue-400 font-semibold"
                       : ""
                   }`}
                 >
                   {t(item.label)}
                 </a>
               ))}
+
+              {SITE.resumeUrl && (
+                <a
+                  href={SITE.resumeUrl}
+                  download={filename}
+                  type="application/pdf"
+                  onClick={(e) => {
+                    closeMenu();
+                    void onResumeClick(e);
+                  }}
+                  aria-busy={preparing}
+                  className="sm:hidden inline-flex items-center justify-center gap-2 mt-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200"
+                >
+                  {preparing ? (
+                    <LoaderCircle size={15} aria-hidden="true" className="animate-spin" />
+                  ) : (
+                    <Download size={15} aria-hidden="true" />
+                  )}
+                  <span>{ui.downloadResume}</span>
+                </a>
+              )}
             </nav>
           </motion.div>
         )}
