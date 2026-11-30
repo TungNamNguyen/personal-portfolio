@@ -78,235 +78,206 @@ export type TimelineEntry = {
 };
 
 type Props = {
-  id: string;
-  heading: Text;
+  id?: string;
+  heading?: Text;
   /** Small icon standing in for a company/school logo. */
   subtitleIcon: ReactNode;
   entries: TimelineEntry[];
 };
 
-/** Shared card layout for the Experience and Education sections. */
-export default function TimelineSection({ id, heading, subtitleIcon, entries }: Props) {
+/** Card list shared by the Experience and Education tabs. */
+export function TimelineList({ subtitleIcon, entries }: Pick<Props, "subtitleIcon" | "entries">) {
   const reduceMotion = useReducedMotion();
   const { t, ui } = useLang();
 
   return (
-    <section id={id} className="space-y-8 sm:space-y-10">
-      <SectionHeading>{t(heading)}</SectionHeading>
-
-      <div className="space-y-4">
-        {entries.map((entry, i) => (
-          <motion.article
-            key={i}
-            initial={reduceMotion ? false : { opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            whileHover={reduceMotion ? undefined : { y: -4, transition: { type: "spring", stiffness: 300, damping: 20 } }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: reduceMotion ? 0 : 0.3 }}
-            className="group rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none dark:hover:border-blue-900/50"
-          >
-            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-              <div className="min-w-0 space-y-1.5">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  {/*
-                    Transparent marks are drawn for light backgrounds and would
-                    vanish on the dark card, so they keep a white ground in both
-                    themes. Opaque tiles already carry their own.
-                  */}
-                  {entry.logo ? (
-                    <Logo
-                      source={entry.logo}
-                      width={entry.logoWide ? 118 : 44}
-                      height={44}
-                      fill={entry.logoFill}
-                      className={`h-11 shrink-0 rounded-lg ring-1 ring-slate-900/10 dark:ring-white/15 ${
-                        entry.logoWide
-                          ? "w-auto object-contain"
-                          : entry.logoFill
-                            ? "w-11 object-cover"
-                            : "w-11 bg-white object-contain p-1.5"
-                      }`}
-                    />
-                  ) : (
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-900/25 dark:text-blue-400">
-                      {subtitleIcon}
-                    </span>
-                  )}
-
-                  {entry.url ? (
-                    <a
-                      href={entry.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 rounded-sm text-lg font-semibold text-blue-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:text-blue-400 dark:focus-visible:ring-offset-slate-800"
-                    >
-                      {t(entry.subtitle)}
-                      <ExternalLink size={13} aria-hidden="true" className="shrink-0 opacity-70" />
-                    </a>
-                  ) : (
-                    <span className="text-lg font-semibold text-blue-600 dark:text-blue-400">
-                      {t(entry.subtitle)}
-                    </span>
-                  )}
-
-                  {/*
-                    Hidden on the narrowest screens: once the school name and the
-                    degree wrap onto separate lines the dot lands at the start of
-                    the second one, where it reads as a stray list marker rather
-                    than a separator. Stacked, the two need no divider anyway.
-                  */}
-                  <span aria-hidden="true" className="hidden text-slate-300 sm:inline dark:text-slate-600">
-                    •
+    <div className="space-y-5">
+      {entries.map((entry, i) => (
+        <motion.article
+          key={i}
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          whileHover={reduceMotion ? undefined : { y: -4, transition: { type: "spring", stiffness: 300, damping: 20 } }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: reduceMotion ? 0 : 0.3 }}
+          className="group rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none dark:hover:border-blue-900/50"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+            <div className="min-w-0 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                {entry.logo ? (
+                  <Logo
+                    source={entry.logo}
+                    width={entry.logoWide ? 118 : 44}
+                    height={44}
+                    fill={entry.logoFill}
+                    className={`h-11 shrink-0 rounded-lg ring-1 ring-slate-900/10 dark:ring-white/15 ${
+                      entry.logoWide
+                        ? "w-auto object-contain"
+                        : entry.logoFill
+                          ? "w-11 object-cover"
+                          : "w-11 bg-white object-contain p-1.5"
+                    }`}
+                  />
+                ) : (
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-900/25 dark:text-blue-400">
+                    {subtitleIcon}
                   </span>
+                )}
 
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{t(entry.title)}</h3>
-
-                  {entry.current && (
-                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400">
-                      {ui.current}
-                    </span>
-                  )}
-                </div>
-
-                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin size={14} aria-hidden="true" className="shrink-0" />
-                    {t(entry.location)}
+                {entry.url ? (
+                  <a
+                    href={entry.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-sm text-lg font-semibold text-blue-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:text-blue-400 dark:focus-visible:ring-offset-slate-800"
+                  >
+                    {t(entry.subtitle)}
+                    <ExternalLink size={13} aria-hidden="true" className="shrink-0 opacity-70" />
+                  </a>
+                ) : (
+                  <span className="text-lg font-semibold text-blue-600 dark:text-blue-400">
+                    {t(entry.subtitle)}
                   </span>
-                  {entry.companyNote && (
-                    <>
-                      {/* Hidden once the note wraps below the location, where the
-                          dot would strand at the end of the line above. */}
-                      <span aria-hidden="true" className="hidden text-slate-300 sm:inline dark:text-slate-600">
-                        •
-                      </span>
-                      <span>{t(entry.companyNote)}</span>
-                    </>
-                  )}
-                </p>
+                )}
+
+                <span aria-hidden="true" className="hidden text-slate-300 sm:inline dark:text-slate-600">
+                  •
+                </span>
+
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{t(entry.title)}</h3>
+
+                {entry.current && (
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400">
+                    {ui.current}
+                  </span>
+                )}
               </div>
 
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 font-mono text-xs text-slate-600 dark:bg-slate-700 dark:text-slate-300">
-                <Calendar size={13} aria-hidden="true" className="shrink-0" />
-                {t(entry.period)}
-              </span>
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
+                <span className="inline-flex items-center gap-1">
+                  <MapPin size={14} aria-hidden="true" className="shrink-0" />
+                  {t(entry.location)}
+                </span>
+                {entry.companyNote && (
+                  <>
+                    <span aria-hidden="true" className="hidden text-slate-300 sm:inline dark:text-slate-600">
+                      •
+                    </span>
+                    <span>{t(entry.companyNote)}</span>
+                  </>
+                )}
+              </p>
             </div>
 
-            {/*
-              Capped at 70ch. The card runs the full 1024px container, and at
-              this size that is 120 characters a line — far past the ~75 where
-              the eye still finds the next line reliably. The measure is set on
-              the text, not the card, so the header and the date pill keep the
-              full width they are laid out against.
-            */}
-            {entry.summary && (
-              <p className="mt-4 max-w-[70ch] text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
-                {t(entry.summary)}
-              </p>
-            )}
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 font-mono text-xs text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+              <Calendar size={13} aria-hidden="true" className="shrink-0" />
+              {t(entry.period)}
+            </span>
+          </div>
 
-            {/*
-              The stack sits under the summary, not above it: it answers "with
-              what" once the reader knows what the role was. Same pill as the
-              project cards, a size down — a footnote to the sentence rather
-              than the card's own headline.
-            */}
-            {entry.tech && entry.tech.length > 0 && (
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {entry.tech.map((tech, k) => {
-                  const url = TECH_URLS[tech];
-                  const cls = "inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-600 transition-colors group-hover:bg-blue-50 group-hover:text-blue-700 dark:bg-slate-700 dark:text-slate-300 dark:group-hover:bg-blue-900/30 dark:group-hover:text-blue-300";
-                  return (
-                    <li key={k}>
-                      {url ? (
-                        <a href={url} target="_blank" rel="noreferrer" className={`${cls} hover:text-blue-700 dark:hover:text-blue-300`}>
-                          <TechIcon name={tech} className="text-[13px]" />
-                          {tech}
-                        </a>
-                      ) : (
-                        <span className={cls}>
-                          <TechIcon name={tech} className="text-[13px]" />
-                          {tech}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+          {entry.summary && (
+            <p className="mt-4 max-w-[70ch] text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
+              {t(entry.summary)}
+            </p>
+          )}
 
-            {/*
-              Figures first: a label-over-value row is scannable in a way a
-              sentence is not, and it lets two cards be compared down a column.
-            */}
-            {entry.stats && entry.stats.length > 0 && (
-              <dl className="mt-5 flex flex-wrap items-start gap-x-10 gap-y-4">
-                {entry.stats.map((stat, k) => (
-                  <div key={k}>
-                    <dt className={statLabelClass}>{t(stat.label)}</dt>
-                    <dd className="mt-1 text-lg font-semibold leading-none tabular-nums text-slate-900 dark:text-white">
-                      {t(stat.value)}
-                    </dd>
+          {entry.tech && entry.tech.length > 0 && (
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {entry.tech.map((tech, k) => {
+                const url = TECH_URLS[tech];
+                const cls = "inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-600 transition-colors group-hover:bg-blue-50 group-hover:text-blue-700 dark:bg-slate-700 dark:text-slate-300 dark:group-hover:bg-blue-900/30 dark:group-hover:text-blue-300";
+                return (
+                  <li key={k}>
+                    {url ? (
+                      <a href={url} target="_blank" rel="noreferrer" className={`${cls} hover:text-blue-700 dark:hover:text-blue-300`}>
+                        <TechIcon name={tech} className="text-[13px]" />
+                        {tech}
+                      </a>
+                    ) : (
+                      <span className={cls}>
+                        <TechIcon name={tech} className="text-[13px]" />
+                        {tech}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          {entry.stats && entry.stats.length > 0 && (
+            <dl className="mt-5 flex flex-wrap items-start gap-x-10 gap-y-4">
+              {entry.stats.map((stat, k) => (
+                <div key={k}>
+                  <dt className={statLabelClass}>{t(stat.label)}</dt>
+                  <dd className="mt-1 text-lg font-semibold leading-none tabular-nums text-slate-900 dark:text-white">
+                    {t(stat.value)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {entry.awards && entry.awards.length > 0 && (
+            <ul className="mt-5 space-y-2">
+              {entry.awards.map((award, k) => (
+                <li
+                  key={k}
+                  className="flex items-start gap-3 rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 dark:border-amber-500/25 dark:bg-amber-500/[0.06]"
+                >
+                  <Award
+                    size={17}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm leading-snug text-slate-600 dark:text-slate-400">
+                      {t(award.title)}
+                    </p>
+                    {award.value && (
+                      <p className="mt-0.5 text-base font-semibold leading-snug text-slate-900 dark:text-white">
+                        {t(award.value)}
+                      </p>
+                    )}
                   </div>
-                ))}
-              </dl>
-            )}
+                </li>
+              ))}
+            </ul>
+          )}
 
-            {entry.awards && entry.awards.length > 0 && (
-              <ul className="mt-5 space-y-2">
-                {entry.awards.map((award, k) => (
+          {entry.grades && entry.grades.items.length > 0 && (
+            <div className="mt-5">
+              <p className={statLabelClass}>{t(entry.grades.heading)}</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {entry.grades.items.map((item, k) => (
                   <li
                     key={k}
-                    className="flex items-start gap-3 rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 dark:border-amber-500/25 dark:bg-amber-500/[0.06]"
+                    className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 py-1 pl-3 pr-1.5 text-sm text-slate-700 dark:border-slate-600/70 dark:bg-slate-700/40 dark:text-slate-300"
                   >
-                    <Award
-                      size={17}
-                      aria-hidden="true"
-                      className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400"
-                    />
-                    {/*
-                      Same label-over-value shape as the stats row above: the
-                      award's name is context, the thing it was worth is the
-                      news. Bolding the name instead buries the number in muted
-                      text at the end of a long proper noun, where a skimming
-                      reader never reaches it.
-                    */}
-                    <div className="min-w-0">
-                      <p className="text-sm leading-snug text-slate-600 dark:text-slate-400">
-                        {t(award.title)}
-                      </p>
-                      {award.value && (
-                        <p className="mt-0.5 text-base font-semibold leading-snug text-slate-900 dark:text-white">
-                          {t(award.value)}
-                        </p>
-                      )}
-                    </div>
+                    {t(item.subject)}
+                    <span className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs font-semibold text-slate-900 ring-1 ring-slate-900/10 dark:bg-slate-800 dark:text-white dark:ring-white/10">
+                      {t(item.grade)}
+                    </span>
                   </li>
                 ))}
               </ul>
-            )}
+            </div>
+          )}
+        </motion.article>
+      ))}
+    </div>
+  );
+}
 
-            {entry.grades && entry.grades.items.length > 0 && (
-              <div className="mt-5">
-                <p className={statLabelClass}>{t(entry.grades.heading)}</p>
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {entry.grades.items.map((item, k) => (
-                    <li
-                      key={k}
-                      className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 py-1 pl-3 pr-1.5 text-sm text-slate-700 dark:border-slate-600/70 dark:bg-slate-700/40 dark:text-slate-300"
-                    >
-                      {t(item.subject)}
-                      <span className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs font-semibold text-slate-900 ring-1 ring-slate-900/10 dark:bg-slate-800 dark:text-white dark:ring-white/10">
-                        {t(item.grade)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </motion.article>
-        ))}
-      </div>
+/** Shared card layout for standalone timeline sections. */
+export default function TimelineSection({ id, heading, subtitleIcon, entries }: Props) {
+  const { t } = useLang();
+
+  return (
+    <section id={id} className="space-y-8 sm:space-y-10">
+      {heading && <SectionHeading>{t(heading)}</SectionHeading>}
+      <TimelineList subtitleIcon={subtitleIcon} entries={entries} />
     </section>
   );
 }
