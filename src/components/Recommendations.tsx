@@ -11,10 +11,13 @@ export default function Recommendations() {
   if (RECOMMENDATIONS.length === 0) return null;
 
   return (
-    <section id="recommendations" className="space-y-8 sm:space-y-10">
-      <SectionHeading>{ui.recommendations}</SectionHeading>
+    <section id="recommendations" className="py-20 sm:py-24 px-4">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading subtitle={ui.recommendationsSubtitle}>
+          {ui.recommendations}
+        </SectionHeading>
 
-      <div className="space-y-6">
+        <div className="space-y-6">
         {RECOMMENDATIONS.map((rec, i) => (
           // figure/blockquote/figcaption is the semantic pairing for a quotation
           // with its attribution.
@@ -27,18 +30,10 @@ export default function Recommendations() {
             transition={{ duration: reduceMotion ? 0 : 0.4 }}
             className="relative rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none dark:hover:border-blue-900/50"
           >
-            {/*
-              Two columns from `sm` up. Held to a readable measure the quote
-              used about two thirds of the card, leaving a dead gutter down the
-              right with nothing but the decorative glyph in it. The attribution
-              moves into that gutter as a rail, so the card is filled by its own
-              content instead of padded out — and the quote still lands near 70
-              characters a line. Stacked below `sm`, where there is no gutter.
-            */}
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10">
               <blockquote
                 lang={lang}
-                className="relative space-y-4 text-base sm:text-lg leading-relaxed text-slate-600 sm:flex-1 dark:text-slate-300"
+                className="relative space-y-4 text-base leading-relaxed text-slate-600 sm:flex-1 dark:text-slate-300"
               >
                 {rec.paragraphs.map((paragraph, j) => (
                   <p key={j}>{t(paragraph)}</p>
@@ -46,8 +41,6 @@ export default function Recommendations() {
               </blockquote>
 
               <figcaption className="flex items-center gap-4 border-t border-slate-200 pt-5 sm:w-52 sm:shrink-0 sm:flex-col sm:items-start sm:gap-3 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0 dark:border-slate-700">
-                {/* Heads the rail on wide screens; stacked, it would only sit
-                    in the way of the name. */}
                 <Quote
                   aria-hidden="true"
                   size={28}
@@ -64,7 +57,6 @@ export default function Recommendations() {
                     className="h-12 w-12 shrink-0 rounded-full object-cover ring-1 ring-slate-900/10 dark:ring-white/15"
                   />
                 ) : (
-                  // Initials keep the caption aligned when no portrait is supplied.
                   <span
                     aria-hidden="true"
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-50 font-semibold text-blue-700 dark:bg-blue-900/25 dark:text-blue-300"
@@ -96,8 +88,6 @@ export default function Recommendations() {
                     {t(rec.title)} {ui.at} {rec.company}
                   </p>
 
-                  {/* Only the Vietnamese view says this — the English one is
-                      the original, so there is nothing to point out. */}
                   {ui.translatedQuote && (
                     <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-500">
                       {ui.translatedQuote}
@@ -108,6 +98,7 @@ export default function Recommendations() {
             </div>
           </motion.figure>
         ))}
+      </div>
       </div>
     </section>
   );
