@@ -70,7 +70,7 @@ export default function LanguageToggle() {
           screens, where otherwise nothing would announce the current language.
         */
         aria-label={`${ui.language}: ${current.name}`}
-        className="flex h-8 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-slate-600 ring-1 ring-slate-900/10 transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:text-slate-300 dark:ring-white/15 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-900"
+        className="flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-sm font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-offset-slate-900"
       >
         <Globe size={16} aria-hidden="true" className="shrink-0" />
         {/* Dropped below `sm`, where the header already carries three controls. */}
@@ -100,8 +100,6 @@ export default function LanguageToggle() {
                 <button
                   key={option.code}
                   type="button"
-                  // So a screen reader pronounces "Tiếng Việt" as Vietnamese
-                  // even while the page around it is in English.
                   lang={option.code}
                   role="menuitemradio"
                   aria-checked={selected}
