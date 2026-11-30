@@ -67,9 +67,9 @@ export const NAV_ITEMS: { id: string; label: Localized }[] = [
   { id: "experience", label: UI.experience },
   { id: "projects", label: UI.projects },
   { id: "skills", label: UI.skills },
-  { id: "education", label: UI.education },
   { id: "recommendations", label: UI.recommendations },
-  { id: "certifications", label: UI.certifications }
+  { id: "certifications", label: UI.certifications },
+  { id: "contact", label: UI.contact }
 ];
 
 /**
