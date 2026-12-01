@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Award, Calendar, ExternalLink, MapPin } from "lucide-react";
-import SectionHeading from "./SectionHeading";
 import Logo from "./Logo";
 import type { LogoSource } from "./Logo";
 import { TechIcon, TECH_URLS } from "../techIcons";
@@ -78,15 +77,13 @@ export type TimelineEntry = {
 };
 
 type Props = {
-  id?: string;
-  heading?: Text;
   /** Small icon standing in for a company/school logo. */
   subtitleIcon: ReactNode;
   entries: TimelineEntry[];
 };
 
 /** Card list shared by the Experience and Education tabs. */
-export function TimelineList({ subtitleIcon, entries }: Pick<Props, "subtitleIcon" | "entries">) {
+export function TimelineList({ subtitleIcon, entries }: Props) {
   const reduceMotion = useReducedMotion();
   const { t, ui } = useLang();
 
@@ -267,17 +264,5 @@ export function TimelineList({ subtitleIcon, entries }: Pick<Props, "subtitleIco
         </motion.article>
       ))}
     </div>
-  );
-}
-
-/** Shared card layout for standalone timeline sections. */
-export default function TimelineSection({ id, heading, subtitleIcon, entries }: Props) {
-  const { t } = useLang();
-
-  return (
-    <section id={id} className="space-y-8 sm:space-y-10">
-      {heading && <SectionHeading>{t(heading)}</SectionHeading>}
-      <TimelineList subtitleIcon={subtitleIcon} entries={entries} />
-    </section>
   );
 }
