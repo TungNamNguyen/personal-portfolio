@@ -97,21 +97,21 @@ export default function Header() {
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4 px-4 sm:px-6 py-3.5">
+      <div className="max-w-7xl mx-auto flex items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr] gap-3 sm:gap-4 px-4 sm:px-6 py-3">
         <a
           href="#home"
-          className={`lg:col-start-1 lg:justify-self-start font-sans font-semibold text-lg tracking-tight text-slate-900 dark:text-white shrink-0 ${linkClass}`}
+          className={`xl:col-start-1 xl:justify-self-start font-sans font-semibold text-lg tracking-tight whitespace-nowrap text-slate-900 dark:text-white shrink-0 ${linkClass}`}
         >
           {SITE.name}
         </a>
 
-        <nav className="lg:col-start-2 hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <nav className="xl:col-start-2 hidden lg:flex items-center lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               aria-current={activeSection === item.id ? "true" : undefined}
-              className={`${linkClass} ${
+              className={`whitespace-nowrap ${linkClass} ${
                 activeSection === item.id
                   ? "text-blue-600 dark:text-blue-400 font-semibold"
                   : ""
@@ -122,7 +122,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="lg:col-start-3 lg:justify-self-end flex items-center gap-2 shrink-0">
+        <div className="xl:col-start-3 xl:justify-self-end flex items-center gap-2 shrink-0">
           <LanguageToggle />
           <ThemeToggle />
 
@@ -134,7 +134,7 @@ export default function Header() {
               onClick={onResumeClick}
               aria-busy={preparing}
               aria-label={preparing ? ui.preparingResume : ui.downloadResume}
-              className={`hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-sm font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-offset-slate-900 ${
+              className={`hidden sm:inline-flex h-9 sm:h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 text-sm font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-offset-slate-900 ${
                 preparing ? "cursor-wait" : ""
               }`}
             >
@@ -151,7 +151,7 @@ export default function Header() {
             ref={toggleButtonRef}
             type="button"
             onClick={() => setIsMobileMenuOpen((open) => !open)}
-            className="lg:hidden flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-offset-slate-900"
+            className="lg:hidden flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-offset-slate-900"
             aria-label={isMobileMenuOpen ? ui.closeMenu : ui.openMenu}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav"
@@ -171,7 +171,7 @@ export default function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={reduceMotion ? { duration: 0 } : undefined}
-            className="lg:hidden overflow-hidden bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800"
+            className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800"
           >
             <nav className="flex flex-col px-4 sm:px-6 py-4 space-y-3 text-sm font-medium text-slate-600 dark:text-slate-300">
               {NAV_ITEMS.map((item) => (
