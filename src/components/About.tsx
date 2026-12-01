@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { Database, GitBranch, TrendingUp } from "lucide-react";
+import { ChartNoAxesCombined, Database, GitBranch } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { useLang } from "../i18n";
 
@@ -19,7 +19,7 @@ export default function About() {
       description: ui.pillarModelingDesc
     },
     {
-      Icon: TrendingUp,
+      Icon: ChartNoAxesCombined,
       title: ui.pillarBiTitle,
       description: ui.pillarBiDesc
     }
