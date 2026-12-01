@@ -107,5 +107,13 @@ export default defineConfig({
   build: {
     // Surfaces oversized assets in CI rather than only in a browser waterfall.
     chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "react-vendor": ["react", "react-dom"],
+          "motion-vendor": ["motion"],
+        },
+      },
+    },
   },
 });
