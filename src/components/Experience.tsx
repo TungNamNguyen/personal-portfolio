@@ -84,7 +84,7 @@ export default function Experience() {
                 aria-controls={`panel-${key}`}
                 onClick={() => setActiveTab(key)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`relative inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                className={`relative inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg px-2.5 sm:px-4 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                   selected
                     ? "text-blue-600 dark:text-blue-400"
                     : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
@@ -98,7 +98,7 @@ export default function Experience() {
                     className="absolute inset-0 rounded-lg bg-white shadow-sm dark:bg-slate-700"
                   />
                 )}
-                <span className="relative z-10 inline-flex items-center gap-2">
+                <span className="relative z-10 inline-flex items-center gap-1.5 sm:gap-2">
                   <Icon size={16} aria-hidden="true" />
                   <span>{label}</span>
                   <span
