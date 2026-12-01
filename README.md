@@ -1,7 +1,7 @@
 # Personal Portfolio
 
-Personal portfolio site for Tung Nguyen, a Data / Analytics Engineer.
-Bilingual: English and Vietnamese, switchable from the header.
+Personal portfolio site for Tung Nguyen, Business Intelligence & Data Engineer.
+Bilingual (English and Vietnamese) with Light and Dark themes, switchable from the header.
 
 ## Stack
 
@@ -70,19 +70,24 @@ src/
   projectCovers.tsx      The drawn SVG band at the top of each project card
   App.tsx                Page layout and section order
   components/
-    Header.tsx           Sticky nav with active-section highlighting
-    Hero.tsx             Intro, contact and resume buttons
-    Skills.tsx           Skill categories and the technology icon map
-    TimelineSection.tsx  Shared layout for Experience and Education
-    Experience.tsx       Timeline data binding
-    Education.tsx        Timeline data binding
-    Projects.tsx         Project cards and the category filter
+    Header.tsx           Fixed nav with active-section highlighting
+    Hero.tsx             Full-viewport intro with CTA and social links
+    About.tsx            Two-column bio and core capability pillars
+    Experience.tsx       Tabbed Experience & Education switcher
+    TimelineSection.tsx  Shared timeline card list (TimelineList)
+    Projects.tsx         Filterable project grid and category chips
+    Skills.tsx           Skill categories and hyperlinked tech pills
     Recommendations.tsx  Quoted LinkedIn recommendations
-    SectionHeading.tsx   One heading style for every section
-    Footer.tsx           Contact and social links
+    Certifications.tsx   Two-column verified credentials grid
+    Connect.tsx          Contact cards, email copy, and message form
+    SectionHeading.tsx   Centered section heading with optional subtitle
+    Footer.tsx           Three-column links, resources, and socials
     ThemeToggle.tsx      Dark/light switch
     LanguageToggle.tsx   English/Vietnamese switch
-    BackToTop.tsx        Scroll-to-top button
+    BackToTop.tsx        Safe-area scroll-to-top button
 public/
-  icons/                 Self-hosted company, school and technology logos
+  icons/                 Self-hosted company and school logos
+  projects/              Project cover images
+  robots.txt             Crawler directives
+  sitemap.xml            Site index for search engines
 ```
