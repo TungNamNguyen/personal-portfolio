@@ -28,31 +28,31 @@ export const UI = {
   about: { en: "About", vi: "Giới thiệu" },
   aboutMe: { en: "About Me", vi: "Về tôi" },
   aboutSubtitle: {
-    en: "Building reliable data foundations from source systems and analytics models to executive BI.",
-    vi: "Xây dựng nền tảng dữ liệu tin cậy từ hệ thống nguồn, mô hình phân tích đến báo cáo BI."
+    en: "Bridging data engineering and business intelligence to build reliable, scalable, and business-ready data solutions.",
+    vi: "Kết nối kỹ thuật dữ liệu và business intelligence để xây dựng các giải pháp dữ liệu tin cậy, mở rộng linh hoạt và sẵn sàng phục vụ kinh doanh."
   },
   aboutParagraph1: {
-    en: "I hold a Bachelor of Computer Science (Major in Data Science, High Distinction) from Swinburne University of Technology, supported by the Swinburne International Excellence Scholarship. Across roles in Melbourne and Hanoi, I have worked on centralizing operational data, transforming multi-source lakehouses, and automating reporting workflows.",
-    vi: "Tôi tốt nghiệp Cử nhân Khoa học Máy tính chuyên ngành Khoa học Dữ liệu (loại High Distinction) tại Swinburne University of Technology với học bổng Swinburne International Excellence. Qua các vị trí tại Melbourne và Hà Nội, tôi tập trung chuẩn hóa dữ liệu vận hành, xây dựng tầng biến đổi lakehouse và tự động hóa quy trình báo cáo."
+    en: "My professional experience spans data engineering, analytics engineering, and business intelligence, with a focus on building reliable data foundations and transforming complex data into meaningful business insights.",
+    vi: "Kinh nghiệm chuyên môn của tôi trải dài từ data engineering, analytics engineering đến business intelligence, tập trung vào việc xây dựng nền tảng dữ liệu tin cậy và chuyển hóa dữ liệu phức tạp thành insight kinh doanh giá trị."
   },
   aboutParagraph2: {
-    en: "Currently as a Business Intelligence Engineer at VPBank, I oversee data and reporting for SME lending — connecting credit quality, portfolio performance, and approval bottleneck analytics directly to business decisions.",
-    vi: "Hiện đảm nhận vị trí Kỹ sư Business Intelligence tại VPBank, tôi phụ trách dữ liệu và báo cáo cho mảng cho vay SME — kết nối chất lượng tín dụng, hiệu quả danh mục và phân tích điểm nghẽn phê duyệt trực tiếp tới quyết định kinh doanh."
+    en: "I work across the data lifecycle — from integrating data across source systems and developing data pipelines to designing analytical models and delivering BI solutions. I'm particularly interested in building well-structured, scalable data systems that make information more reliable, accessible, and useful for business decision-making.",
+    vi: "Tôi làm việc xuyên suốt vòng đời dữ liệu — từ tích hợp dữ liệu từ nhiều hệ thống nguồn, phát triển data pipeline đến thiết kế mô hình phân tích và triển khai giải pháp BI. Tôi đặc biệt quan tâm đến việc xây dựng các hệ thống dữ liệu có cấu trúc chặt chẽ, dễ mở rộng để thông tin trở nên tin cậy, dễ tiếp cận và hữu ích hơn cho quyết định kinh doanh."
   },
   pillarEngineeringTitle: { en: "Data Engineering", vi: "Kỹ thuật dữ liệu" },
   pillarEngineeringDesc: {
-    en: "Designing automated ETL/ELT pipelines and containerized data stacks with Airflow, dlt, Spark, and NiFi.",
-    vi: "Thiết kế pipeline ETL/ELT tự động và hạ tầng dữ liệu đóng gói với Airflow, dlt, Spark và NiFi."
+    en: "Automated ETL/ELT pipelines, multi-source integration, and data workflows with Airflow, Spark, dlt, and NiFi.",
+    vi: "Pipeline ETL/ELT tự động, tích hợp đa nguồn và luồng xử lý dữ liệu với Airflow, Spark, dlt và NiFi."
   },
   pillarModelingTitle: { en: "Warehousing & Modeling", vi: "Kho dữ liệu & Mô hình hóa" },
   pillarModelingDesc: {
-    en: "Structuring Medallion schemas and validated analytics models in ClickHouse, Redshift, Fabric, and DuckDB using dbt and SQL.",
-    vi: "Tổ chức dữ liệu chuẩn Medallion và mô hình phân tích kiểm định trên ClickHouse, Redshift, Fabric và DuckDB với dbt và SQL."
+    en: "Data warehouse and lakehouse architectures, processing layers, and analytics models with SQL, dbt, ClickHouse, Redshift, Fabric, and DuckDB.",
+    vi: "Kiến trúc data warehouse và lakehouse, các tầng xử lý và mô hình phân tích với SQL, dbt, ClickHouse, Redshift, Fabric và DuckDB."
   },
   pillarBiTitle: { en: "BI & Visualization", vi: "BI & Trực quan hóa" },
   pillarBiDesc: {
-    en: "Turning complex datasets into clear executive dashboards and self-serve metrics across Power BI, Tableau, and Superset.",
-    vi: "Chuyển hóa dữ liệu phức tạp thành dashboard điều hành trực quan trên Power BI, Tableau và Superset."
+    en: "Business reporting, executive dashboards, and self-serve analytics with Power BI, Tableau, and Superset.",
+    vi: "Báo cáo nghiệp vụ, dashboard điều hành và phân tích tự phục vụ với Power BI, Tableau và Superset."
   },
   skills: { en: "Skills", vi: "Kỹ năng" },
   technicalSkills: { en: "Technical Skills", vi: "Kỹ năng chuyên môn" },
