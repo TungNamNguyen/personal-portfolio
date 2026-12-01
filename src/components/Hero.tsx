@@ -30,13 +30,13 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen flex flex-col justify-center items-center px-4 pt-24 pb-16 bg-gradient-to-br from-slate-50 via-blue-50/40 to-slate-100 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/35"
+      className="min-h-svh flex flex-col justify-center items-center px-4 pt-20 pb-10 sm:pt-24 sm:pb-16 bg-gradient-to-br from-slate-50 via-blue-50/40 to-slate-100 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/35"
     >
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduceMotion ? 0 : 0.45 }}
-        className="max-w-4xl mx-auto text-center space-y-8"
+        className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8"
       >
         <div className="space-y-4">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
@@ -123,7 +123,7 @@ export default function Hero() {
           )}
         </div>
 
-        <div className="pt-8 sm:pt-12">
+        <div className="pt-4 sm:pt-10">
           <a
             href="#about"
             aria-label={ui.aboutMe}
