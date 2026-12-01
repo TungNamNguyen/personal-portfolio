@@ -48,7 +48,7 @@ export default function Certifications() {
                     <span className="block text-sm font-semibold text-blue-600 dark:text-blue-400">
                       {cert.issuer}
                     </span>
-                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white leading-snug">
+                    <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-snug">
                       {cert.name}
                     </h3>
                   </div>
