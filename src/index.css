@@ -154,6 +154,20 @@
   }
 }
 
+/*
+  Cal Sans lacks Vietnamese Latin Extended Additional glyphs (e.g. ề, ỹ, ậ, ữ).
+  Keep authentic Cal Sans for English, and seamlessly switch display headings
+  to Plus Jakarta Sans 700 in Vietnamese so diacritics render with uniform weight.
+*/
+html:lang(vi) {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html:lang(vi) .font-display {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
 /* Calibrated Tier-1 card hover: crisp -2.5px lift + neutral Level-2 elevation, no spring bounce. */
 .cal-card-hover {
   transition:

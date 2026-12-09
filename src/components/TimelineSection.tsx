@@ -98,8 +98,8 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
           transition={{ duration: reduceMotion ? 0 : 0.3 }}
           className="group rounded-xl border border-hairline bg-surface p-5 sm:p-6 shadow-card cal-card-hover"
         >
-          <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-            <div className="min-w-0 space-y-1.5">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-x-6 gap-y-3">
+            <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 {entry.logo ? (
                   <Logo
@@ -107,7 +107,7 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
                     width={entry.logoWide ? 118 : 44}
                     height={44}
                     fill={entry.logoFill}
-                    className={`h-11 shrink-0 rounded-lg ring-1 ring-hairline ${
+                    className={`h-11 shrink-0 rounded-lg ring-1 ring-hairline dark:ring-white/20 ${
                       entry.logoWide
                         ? "w-auto object-contain"
                         : entry.logoFill
@@ -166,7 +166,7 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
               </p>
             </div>
 
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface-card border border-hairline px-3 py-1 font-mono text-xs text-muted">
+            <span className="inline-flex self-start shrink-0 items-center gap-1.5 rounded-full bg-surface-card border border-hairline px-3 py-1 font-mono text-xs text-muted">
               <Calendar size={13} aria-hidden="true" className="shrink-0" />
               {t(entry.period)}
             </span>

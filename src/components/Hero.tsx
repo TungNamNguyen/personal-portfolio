@@ -30,7 +30,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="flex flex-col justify-center items-center px-4 pt-28 pb-14 sm:pt-32 sm:pb-20 lg:min-h-[88svh] bg-canvas"
+      className="flex flex-col justify-center items-center px-4 pt-28 pb-14 sm:pt-32 sm:pb-20 lg:py-24 lg:min-h-svh bg-canvas"
     >
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}

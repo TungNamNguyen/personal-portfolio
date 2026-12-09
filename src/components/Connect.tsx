@@ -106,8 +106,8 @@ export default function Connect() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <div className="lg:col-span-5 flex flex-col gap-4">
             {SITE.email && (
-              <div className={`${infoCardClass} flex-1 flex items-center justify-between gap-3`}>
-                <div className="flex items-center gap-4 min-w-0">
+              <div className={`${infoCardClass} flex-1 flex items-center justify-between gap-2.5 sm:gap-3`}>
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand-tint text-brand">
                     <Mail size={20} aria-hidden="true" />
                   </span>
@@ -117,7 +117,7 @@ export default function Connect() {
                     </h3>
                     <a
                       href={`mailto:${SITE.email}`}
-                      className="text-sm text-muted hover:text-brand hover:underline underline-offset-4 break-all transition-colors"
+                      className="text-[13px] sm:text-sm text-muted hover:text-brand hover:underline underline-offset-4 break-words transition-colors"
                     >
                       {SITE.email}
                     </a>

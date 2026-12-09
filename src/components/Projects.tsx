@@ -126,7 +126,7 @@ export default function Projects() {
                           width={project.imageSize?.[0]}
                           height={project.imageSize?.[1]}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.025]"
+                          className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.025] dark:brightness-[0.92] dark:contrast-[1.03]"
                         />
                       ) : (
                         <ProjectCover name={project.cover} />
@@ -139,7 +139,7 @@ export default function Projects() {
                       width={project.imageSize?.[0]}
                       height={project.imageSize?.[1]}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.025]"
+                      className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.025] dark:brightness-[0.92] dark:contrast-[1.03]"
                     />
                   ) : (
                     <ProjectCover name={project.cover} />

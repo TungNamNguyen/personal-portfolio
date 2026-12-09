@@ -43,7 +43,7 @@ Personal portfolio for technical recruiters and hiring managers (BI & Data Engin
 
 ## Typography (Authentic Cal.com + Vietnamese-Native Stack)
 
-- **Display (`Cal Sans`, native weight 400, `-0.015em` tracking)**: Wordmark, Hero H1, Section H2, and Card H3 headings — authentic Cal.com display font served from Google Fonts with full Vietnamese support.
+- **Display (`Cal Sans` for `en`, `Plus Jakarta Sans` 700 for `:lang(vi)`)**: Wordmark, Hero H1, Section H2, and Card H3 headings — authentic `Cal Sans` in English, automatically switching to `Plus Jakarta Sans` 700 (`-0.025em`) in Vietnamese so every diacritic renders with uniform stroke weight.
 - **UI & Body (`Plus Jakarta Sans`, 400/500/600)**: Navigation, buttons, tabs, body paragraphs, descriptions, and forms.
 - **Technical Mono (`JetBrains Mono`, 400/500)**: Tabular counts, dates, grades, and tech tags.
 

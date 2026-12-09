@@ -50,10 +50,10 @@ export default function LanguageToggle() {
     menuRef.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
   }, [open]);
 
-  const choose = (code: Lang) => {
+  const choose = (code: Lang, restoreFocus: boolean) => {
     setLang(code);
     setOpen(false);
-    triggerRef.current?.focus();
+    if (restoreFocus) triggerRef.current?.focus();
   };
 
   return (
@@ -103,7 +103,7 @@ export default function LanguageToggle() {
                   lang={option.code}
                   role="menuitemradio"
                   aria-checked={selected}
-                  onClick={() => choose(option.code)}
+                  onClick={(event) => choose(option.code, event.detail === 0)}
                   className={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
                     selected
                       ? "bg-surface-card font-semibold text-ink"
