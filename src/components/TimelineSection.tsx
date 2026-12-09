@@ -9,7 +9,7 @@ import type { Text } from "../i18n";
 
 /** Shared by the stat labels and the grades heading so the two align in weight. */
 const statLabelClass =
-  "text-xs font-medium tracking-[0.02em] text-ink-subtle";
+  "text-xs font-medium tracking-[0.02em] text-muted-soft";
 
 export type TimelineEntry = {
   /** Job title or degree. */
@@ -96,7 +96,7 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: reduceMotion ? 0 : 0.3 }}
-          className="group rounded-xl border border-hairline-soft bg-surface p-5 sm:p-6 shadow-whisper transition-colors duration-200 hover:border-hairline"
+          className="group rounded-xl border border-hairline bg-surface p-5 sm:p-6 shadow-card cal-card-hover"
         >
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
             <div className="min-w-0 space-y-1.5">
@@ -107,7 +107,7 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
                     width={entry.logoWide ? 118 : 44}
                     height={44}
                     fill={entry.logoFill}
-                    className={`h-11 shrink-0 rounded-lg ring-1 ring-ink/10 ${
+                    className={`h-11 shrink-0 rounded-lg ring-1 ring-hairline ${
                       entry.logoWide
                         ? "w-auto object-contain"
                         : entry.logoFill
@@ -116,7 +116,7 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
                     }`}
                   />
                 ) : (
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline-soft bg-surface-subtle text-ink">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface-card text-ink">
                     {subtitleIcon}
                   </span>
                 )}
@@ -126,38 +126,38 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
                     href={entry.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-sm text-lg font-medium text-accent hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex items-center gap-1 rounded-sm text-lg font-semibold text-ink hover:text-brand hover:underline underline-offset-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     {t(entry.subtitle)}
-                    <ExternalLink size={13} aria-hidden="true" className="shrink-0 opacity-75" />
+                    <ExternalLink size={13} aria-hidden="true" className="shrink-0 opacity-65" />
                   </a>
                 ) : (
-                  <span className="text-lg font-medium text-accent">
+                  <span className="text-lg font-semibold text-ink">
                     {t(entry.subtitle)}
                   </span>
                 )}
 
-                <span aria-hidden="true" className="hidden text-hairline sm:inline">
+                <span aria-hidden="true" className="hidden text-muted-soft sm:inline">
                   •
                 </span>
 
-                <h3 className="text-lg font-medium text-ink">{t(entry.title)}</h3>
+                <h3 className="text-lg font-semibold text-ink">{t(entry.title)}</h3>
 
                 {entry.current && (
-                  <span className="rounded-full bg-accent-tint px-2.5 py-0.5 text-xs font-medium text-accent">
+                  <span className="rounded-full border border-success/20 bg-success-tint px-2.5 py-0.5 text-xs font-medium text-success">
                     {ui.current}
                   </span>
                 )}
               </div>
 
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-subtle">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
                 <span className="inline-flex items-center gap-1">
                   <MapPin size={14} aria-hidden="true" className="shrink-0" />
                   {t(entry.location)}
                 </span>
                 {entry.companyNote && (
                   <>
-                    <span aria-hidden="true" className="hidden text-hairline sm:inline">
+                    <span aria-hidden="true" className="hidden text-muted-soft sm:inline">
                       •
                     </span>
                     <span>{t(entry.companyNote)}</span>
@@ -166,14 +166,14 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
               </p>
             </div>
 
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface-subtle border border-hairline-soft px-3 py-1 font-mono text-xs text-ink-muted">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface-card border border-hairline px-3 py-1 font-mono text-xs text-muted">
               <Calendar size={13} aria-hidden="true" className="shrink-0" />
               {t(entry.period)}
             </span>
           </div>
 
           {entry.summary && (
-            <p className="mt-4 max-w-[70ch] text-sm sm:text-base leading-relaxed text-ink-muted">
+            <p className="mt-4 max-w-[70ch] text-sm sm:text-base leading-relaxed text-body">
               {t(entry.summary)}
             </p>
           )}
@@ -182,11 +182,11 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
             <ul className="mt-5 flex flex-wrap gap-2">
               {entry.tech.map((tech, k) => {
                 const url = TECH_URLS[tech];
-                const cls = "inline-flex items-center gap-1.5 rounded-md border border-hairline-soft bg-surface-subtle px-2.5 py-1 font-mono text-xs text-ink-muted transition-colors hover:border-hairline hover:bg-surface-tonal hover:text-ink";
+                const cls = "inline-flex items-center gap-1.5 rounded-md border border-hairline bg-surface-card px-2.5 py-1 font-mono text-xs text-body transition-all duration-150 hover:-translate-y-[1px] hover:border-control-border hover:bg-surface hover:text-ink hover:shadow-card";
                 return (
                   <li key={k}>
                     {url ? (
-                      <a href={url} target="_blank" rel="noreferrer" className={`${cls} focus:outline-none focus-visible:ring-2 focus-visible:ring-accent`}>
+                      <a href={url} target="_blank" rel="noreferrer" className={`${cls} focus:outline-none focus-visible:ring-2 focus-visible:ring-brand`}>
                         <TechIcon name={tech} className="text-[13px]" />
                         {tech}
                       </a>
@@ -207,7 +207,7 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
               {entry.stats.map((stat, k) => (
                 <div key={k}>
                   <dt className={statLabelClass}>{t(stat.label)}</dt>
-                  <dd className="mt-1 text-lg font-medium leading-none tabular-nums text-ink">
+                  <dd className="mt-1 text-lg font-semibold leading-none tabular-nums text-ink">
                     {t(stat.value)}
                   </dd>
                 </div>
@@ -220,19 +220,19 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
               {entry.awards.map((award, k) => (
                 <li
                   key={k}
-                  className="flex items-start gap-3 rounded-lg border border-hairline-soft bg-surface-subtle px-4 py-3"
+                  className="flex items-start gap-3 rounded-lg border border-hairline bg-surface-card px-4 py-3"
                 >
                   <Award
                     size={17}
                     aria-hidden="true"
-                    className="mt-0.5 shrink-0 text-accent"
+                    className="mt-0.5 shrink-0 text-ink"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm leading-snug text-ink-muted">
+                    <p className="text-sm leading-snug text-body">
                       {t(award.title)}
                     </p>
                     {award.value && (
-                      <p className="mt-0.5 text-base font-medium leading-snug text-ink">
+                      <p className="mt-0.5 text-base font-semibold leading-snug text-ink">
                         {t(award.value)}
                       </p>
                     )}
@@ -249,10 +249,10 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
                 {entry.grades.items.map((item, k) => (
                   <li
                     key={k}
-                    className="inline-flex items-center gap-2 rounded-lg border border-hairline-soft bg-surface-subtle py-1 pl-3 pr-1.5 text-sm text-ink-muted"
+                    className="inline-flex items-center gap-2 rounded-lg border border-hairline bg-surface-card py-1 pl-3 pr-1.5 text-sm text-body"
                   >
                     {t(item.subject)}
-                    <span className="rounded-md bg-surface px-1.5 py-0.5 font-mono text-xs font-medium text-ink ring-1 ring-hairline">
+                    <span className="rounded-md bg-surface px-1.5 py-0.5 font-mono text-xs font-semibold text-ink ring-1 ring-hairline">
                       {t(item.grade)}
                     </span>
                   </li>

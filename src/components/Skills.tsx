@@ -18,7 +18,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="py-20 sm:py-24 px-4 bg-surface-subtle/75 border-y border-hairline-soft"
+      className="py-14 sm:py-20 lg:py-24 px-4 bg-surface-soft border-y border-hairline-soft"
     >
       <div className="max-w-6xl mx-auto">
         <SectionHeading subtitle={ui.skillsSubtitle}>
@@ -30,24 +30,24 @@ export default function Skills() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: reduceMotion ? 0 : 0.3 }}
-          className="rounded-xl border border-hairline-soft bg-surface p-5 shadow-whisper sm:p-6"
+          className="rounded-xl border border-hairline bg-surface p-5 shadow-card sm:p-7"
         >
           <dl className="grid sm:grid-cols-[max-content_1fr]">
             {SKILL_CATEGORIES.map((category, i) => {
               const openRow = i === 0
                 ? ""
-                : "pt-5 border-t border-hairline-soft";
+                : "pt-5 border-t border-hairline";
               const openPills = i === 0
                 ? ""
-                : "sm:pt-5 sm:border-t sm:border-hairline-soft";
+                : "sm:pt-5 sm:border-t sm:border-hairline";
 
               return (
                 <Fragment key={i}>
                   <dt
                     className={`flex items-center gap-2.5 pb-2 text-ink sm:pr-8 ${i === last ? "sm:pb-0" : "sm:pb-5"} ${openRow}`}
                   >
-                    <span className="shrink-0 text-accent">{category.icon}</span>
-                    <span className="font-sans text-sm font-medium">
+                    <span className="shrink-0 text-muted">{category.icon}</span>
+                    <span className="font-sans text-sm font-semibold">
                       {t(category.name)}
                     </span>
                   </dt>
@@ -57,9 +57,9 @@ export default function Skills() {
                   >
                     {category.skills.map((skill, j) => {
                       const url = TECH_URLS[skill];
-                      const cls = "flex items-center gap-2 px-3 py-1.5 rounded-md bg-surface-subtle text-ink text-sm font-normal border border-hairline-soft hover:bg-surface-tonal hover:border-hairline transition-colors";
+                      const cls = "flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-card text-ink text-sm font-medium border border-hairline transition-all duration-150 hover:-translate-y-[1px] hover:bg-surface hover:border-control-border hover:shadow-card";
                       return url ? (
-                        <a key={j} href={url} target="_blank" rel="noreferrer" className={`${cls} focus:outline-none focus-visible:ring-2 focus-visible:ring-accent`}>
+                        <a key={j} href={url} target="_blank" rel="noreferrer" className={`${cls} focus:outline-none focus-visible:ring-2 focus-visible:ring-brand`}>
                           <TechIcon name={skill} />
                           {skill}
                         </a>

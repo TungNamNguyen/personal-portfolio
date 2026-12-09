@@ -17,7 +17,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="py-20 sm:py-24 px-4 bg-surface-subtle/75 border-y border-hairline-soft"
+      className="py-14 sm:py-20 lg:py-24 px-4 bg-surface-soft border-y border-hairline-soft"
     >
       <div className="max-w-6xl mx-auto">
         <SectionHeading subtitle={ui.certificationsSubtitle}>
@@ -32,7 +32,7 @@ export default function Certifications() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: reduceMotion ? 0 : 0.3 }}
-              className="group flex flex-col justify-between rounded-xl border border-hairline-soft bg-surface p-5 sm:p-6 shadow-whisper transition-colors duration-200 hover:border-hairline"
+              className="group flex flex-col justify-between rounded-xl border border-hairline bg-surface p-5 sm:p-6 shadow-card cal-card-hover"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3 min-w-0">
@@ -40,14 +40,14 @@ export default function Certifications() {
                     source={cert.logo}
                     width={44}
                     height={44}
-                    className="h-11 w-11 shrink-0 rounded-lg bg-[#0b2833] p-2 ring-1 ring-ink/10 dark:bg-surface-tonal"
+                    className="h-11 w-11 shrink-0 rounded-lg bg-[#111111] p-2 ring-1 ring-hairline dark:bg-surface-card"
                   />
 
                   <div className="min-w-0">
-                    <span className="block text-sm font-medium text-ink-muted">
+                    <span className="block text-sm font-medium text-muted">
                       {cert.issuer}
                     </span>
-                    <h3 className="text-base sm:text-lg font-medium text-ink leading-snug">
+                    <h3 className="text-base sm:text-lg font-semibold text-ink leading-snug">
                       {cert.name}
                     </h3>
                   </div>
@@ -58,7 +58,7 @@ export default function Certifications() {
                     href={cert.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent-tint px-3 py-1 text-xs font-medium text-accent transition-opacity hover:opacity-85 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-success/20 bg-success-tint px-3 py-1 text-xs font-medium text-success transition-all duration-150 hover:border-success/40 hover:opacity-90 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     {ui.verify}
                     <ExternalLink size={12} aria-hidden="true" />
@@ -70,11 +70,11 @@ export default function Certifications() {
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {cert.skills.map((skill, k) => {
                     const url = TECH_URLS[skill];
-                    const cls = "inline-flex items-center gap-1.5 rounded-md border border-hairline-soft bg-surface-subtle px-2.5 py-1 font-mono text-xs text-ink-muted transition-colors hover:border-hairline hover:bg-surface-tonal hover:text-ink";
+                    const cls = "inline-flex items-center gap-1.5 rounded-md border border-hairline bg-surface-card px-2.5 py-1 font-mono text-xs text-body transition-all duration-150 hover:-translate-y-[1px] hover:border-control-border hover:bg-surface hover:text-ink hover:shadow-card";
                     return (
                       <li key={k}>
                         {url ? (
-                          <a href={url} target="_blank" rel="noreferrer" className={`${cls} focus:outline-none focus-visible:ring-2 focus-visible:ring-accent`}>
+                          <a href={url} target="_blank" rel="noreferrer" className={`${cls} focus:outline-none focus-visible:ring-2 focus-visible:ring-brand`}>
                             <TechIcon name={skill} className="text-[13px]" />
                             {skill}
                           </a>

@@ -1,14 +1,10 @@
 import type { ReactNode } from "react";
 
 /*
-  A drawn band across the top of each project card, standing in for the
-  screenshot a finished product would carry. Each one diagrams what the project
-  actually does rather than decorating it: a flight arc over delay bars, a stack
-  of pinned services, a job graph, a tracked figure.
-
-  Inline SVG using the Perplexity semantic palette (teal-navy ink + rationed
-  Perplexity teal focal points on a clean subtle surface with a whisper-soft
-  corner tint, without a stock graph-paper grid).
+  Embedded product-UI schematic diagrams in Cal.com's visual language:
+  clean light-gray card floor (#f5f5f5 / dark #141414), crisp monochrome
+  widget chrome (#ffffff / dark #1f1f1f with 1px hairline), primary ink
+  geometry, and minimal semantic data highlights — no background grid or glow.
 */
 
 const VIEW_W = 400;
@@ -17,16 +13,24 @@ const VIEW_H = 176;
 const DRAW_OFFSET = (176 - 120) / 2;
 
 /** The ground, shared by the artwork and the band it sits in. */
-export const COVER_BG =
-  "bg-surface-subtle bg-[radial-gradient(ellipse_at_top_right,rgba(1,106,113,0.08),transparent_62%)] dark:bg-[radial-gradient(ellipse_at_top_right,rgba(76,201,214,0.10),transparent_62%)]";
+export const COVER_BG = "bg-surface-card dark:bg-[#141414]";
 
 const Frame = ({ children }: { children: ReactNode }) => (
   <svg
     viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
     preserveAspectRatio="xMidYMid meet"
     aria-hidden="true"
-    className="h-full w-full"
+    className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.02]"
   >
+    <rect
+      x="16"
+      y="14"
+      width={VIEW_W - 32}
+      height={VIEW_H - 28}
+      rx="10"
+      strokeWidth="1"
+      className="fill-surface stroke-hairline"
+    />
     <g transform={`translate(0 ${DRAW_OFFSET})`}>{children}</g>
   </svg>
 );
@@ -34,34 +38,34 @@ const Frame = ({ children }: { children: ReactNode }) => (
 /** One sampled flight arc, over the delay distribution underneath it. */
 const Flights = () => (
   <Frame>
-    <line x1="20" y1="108" x2="142" y2="108" strokeWidth="1" className="stroke-hairline" />
+    <line x1="34" y1="104" x2="148" y2="104" strokeWidth="1" className="stroke-hairline" />
     {[
-      [26, 16],
-      [50, 27],
-      [74, 11],
-      [98, 33],
-      [122, 21]
+      [38, 16],
+      [60, 27],
+      [82, 11],
+      [104, 33],
+      [126, 21]
     ].map(([x, h], i) => (
-      <rect key={i} x={x} y={108 - h} width="12" height={h} rx="2.5" className="fill-ink-muted/25" />
+      <rect key={i} x={x} y={104 - h} width="12" height={h} rx="2.5" className="fill-surface-strong" />
     ))}
     <path
-      d="M20 102 C 120 100, 200 82, 380 50"
+      d="M36 98 C 126 96, 200 78, 356 48"
       fill="none"
-      strokeDasharray="7 8"
+      strokeDasharray="6 7"
       strokeLinecap="round"
-      strokeWidth="2.25"
-      className="stroke-ink-muted/60"
+      strokeWidth="2"
+      className="stroke-muted/70"
     />
     {[
-      [96, 95],
-      [172, 87],
-      [248, 73],
-      [318, 60]
+      [104, 91],
+      [174, 83],
+      [244, 70],
+      [304, 58]
     ].map(([cx, cy], i) => (
-      <circle key={i} cx={cx} cy={cy} r="3.5" className="fill-ink-muted" />
+      <circle key={i} cx={cx} cy={cy} r="3.5" className="fill-ink" />
     ))}
-    <circle cx="380" cy="50" r="6" className="fill-accent" />
-    <circle cx="380" cy="50" r="12" fill="none" strokeWidth="1.5" className="stroke-accent/45" />
+    <circle cx="356" cy="48" r="5.5" className="fill-brand" />
+    <circle cx="356" cy="48" r="11" fill="none" strokeWidth="1.5" className="stroke-brand/35" />
   </Frame>
 );
 
@@ -69,24 +73,24 @@ const Flights = () => (
 const Stack = () => (
   <Frame>
     {[
-      [150, 36, "fill-surface stroke-ink-muted/55"],
-      [166, 62, "fill-surface-tonal stroke-ink-muted/75"],
-      [182, 88, "fill-accent-tint stroke-accent"]
+      [148, 34, "fill-surface stroke-hairline"],
+      [164, 60, "fill-surface-soft stroke-control-border"],
+      [180, 86, "fill-ink stroke-ink"]
     ].map(([x, y, cls], i) => (
       <rect
         key={i}
         x={x as number}
         y={y as number}
-        width="166"
-        height="24"
+        width="160"
+        height="22"
         rx="6"
-        strokeWidth="1.75"
+        strokeWidth="1.5"
         className={cls as string}
       />
     ))}
-    <path d="M110 48 L110 100" strokeWidth="1.75" strokeLinecap="round" strokeDasharray="4 6" className="stroke-hairline" />
-    <circle cx="110" cy="48" r="4" className="fill-ink-subtle" />
-    <circle cx="110" cy="100" r="4" className="fill-accent" />
+    <path d="M114 46 L114 96" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="4 6" className="stroke-hairline" />
+    <circle cx="114" cy="46" r="4" className="fill-muted-soft" />
+    <circle cx="114" cy="96" r="4" className="fill-success" />
   </Frame>
 );
 
@@ -94,27 +98,27 @@ const Stack = () => (
 const Graph = () => (
   <Frame>
     {[
-      "M58 42 L152 70",
-      "M58 72 L152 70",
-      "M58 102 L152 70",
-      "M152 70 L250 48",
-      "M152 70 L250 92",
-      "M250 48 L330 70",
-      "M250 92 L330 70"
+      "M66 42 L156 68",
+      "M66 68 L156 68",
+      "M66 94 L156 68",
+      "M156 68 L248 48",
+      "M156 68 L248 88",
+      "M248 48 L324 68",
+      "M248 88 L324 68"
     ].map((d, i) => (
-      <path key={i} d={d} fill="none" strokeWidth="1.75" className="stroke-ink-muted/45" />
+      <path key={i} d={d} fill="none" strokeWidth="1.5" className="stroke-control-border/70" />
     ))}
     {[
-      [58, 42],
-      [58, 72],
-      [58, 102],
-      [250, 48],
-      [250, 92]
+      [66, 42],
+      [66, 68],
+      [66, 94],
+      [248, 48],
+      [248, 88]
     ].map(([cx, cy], i) => (
-      <circle key={i} cx={cx} cy={cy} r="6" strokeWidth="2" className="fill-surface stroke-ink-muted/70" />
+      <circle key={i} cx={cx} cy={cy} r="5.5" strokeWidth="1.75" className="fill-surface stroke-muted" />
     ))}
-    <rect x="140" y="58" width="24" height="24" rx="6" className="fill-ink" />
-    <circle cx="330" cy="70" r="12" className="fill-accent" />
+    <rect x="144" y="56" width="24" height="24" rx="6" className="fill-ink" />
+    <circle cx="324" cy="68" r="11" className="fill-brand" />
   </Frame>
 );
 
@@ -122,91 +126,91 @@ const Graph = () => (
 const Pose = () => (
   <Frame>
     <rect
-      x="150"
-      y="26"
-      width="110"
-      height="86"
+      x="152"
+      y="24"
+      width="106"
+      height="84"
       rx="8"
       fill="none"
-      strokeWidth="1.75"
-      strokeDasharray="8 6"
-      className="stroke-accent/70"
+      strokeWidth="1.5"
+      strokeDasharray="7 5"
+      className="stroke-brand/70"
     />
     {[
-      "M205 49 L205 88",
-      "M188 62 L222 62",
-      "M188 62 L172 78",
-      "M222 62 L238 78",
-      "M196 88 L216 88",
-      "M196 88 L186 106",
-      "M216 88 L228 106"
+      "M205 47 L205 84",
+      "M188 60 L222 60",
+      "M188 60 L172 76",
+      "M222 60 L238 76",
+      "M196 84 L216 84",
+      "M196 84 L186 101",
+      "M216 84 L228 101"
     ].map((d, i) => (
-      <path key={i} d={d} fill="none" strokeWidth="2.25" strokeLinecap="round" className="stroke-ink-muted/70" />
+      <path key={i} d={d} fill="none" strokeWidth="2" strokeLinecap="round" className="stroke-muted" />
     ))}
     {[
-      [205, 49],
-      [188, 62],
-      [222, 62],
-      [172, 78],
-      [238, 78],
-      [196, 88],
-      [216, 88],
-      [186, 106],
-      [228, 106]
+      [205, 47],
+      [188, 60],
+      [222, 60],
+      [172, 76],
+      [238, 76],
+      [196, 84],
+      [216, 84],
+      [186, 101],
+      [228, 101]
     ].map(([cx, cy], i) => (
-      <circle key={i} cx={cx} cy={cy} r="3.5" className="fill-accent" />
+      <circle key={i} cx={cx} cy={cy} r="3.25" className="fill-ink" />
     ))}
-    <circle cx="205" cy="40" r="9" fill="none" strokeWidth="2.25" className="stroke-ink" />
+    <circle cx="205" cy="38" r="8" fill="none" strokeWidth="2" className="stroke-brand" />
   </Frame>
 );
 
 /** Two sides compared row by row, and only the differences moving between them. */
 const Sync = () => (
   <Frame>
-    {[46, 238].map((x) => (
+    {[54, 234].map((x) => (
       <rect
         key={x}
         x={x}
         y="30"
-        width="116"
-        height="76"
+        width="112"
+        height="72"
         rx="8"
-        strokeWidth="1.75"
-        className="fill-surface stroke-hairline"
+        strokeWidth="1.5"
+        className="fill-surface-soft stroke-hairline"
       />
     ))}
     {/* File rows. The third pair is the one that differs, so it is the pair the
         arrows are drawn between. */}
-    {[44, 60, 76, 92].map((y, row) =>
-      [58, 250].map((x) => (
+    {[42, 57, 72, 87].map((y, row) =>
+      [66, 246].map((x) => (
         <rect
           key={`${x}-${y}`}
           x={x}
           y={y}
-          width={row === 3 ? 60 : 92}
-          height="8"
-          rx="4"
-          className={row === 2 ? "fill-accent" : "fill-hairline"}
+          width={row === 3 ? 58 : 88}
+          height="7.5"
+          rx="3.75"
+          className={row === 2 ? "fill-ink" : "fill-surface-strong"}
         />
       ))
     )}
-    <path d="M172 68 L228 68" strokeWidth="2" strokeLinecap="round" className="stroke-accent" />
+    <path d="M174 66 L226 66" strokeWidth="1.75" strokeLinecap="round" className="stroke-success" />
     <path
-      d="M220 62 L228 68 L220 74"
-      fill="none"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="stroke-accent"
-    />
-    <path d="M228 88 L172 88" strokeWidth="1.75" strokeLinecap="round" strokeDasharray="4 5" className="stroke-ink-subtle" />
-    <path
-      d="M180 82 L172 88 L180 94"
+      d="M219 60 L226 66 L219 72"
       fill="none"
       strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="stroke-ink-subtle"
+      className="stroke-success"
+    />
+    <path d="M226 84 L174 84" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="4 5" className="stroke-muted-soft" />
+    <path
+      d="M181 78 L174 84 L181 90"
+      fill="none"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="stroke-muted-soft"
     />
   </Frame>
 );

@@ -23,17 +23,17 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen bg-canvas text-ink font-sans selection:bg-accent-tint selection:text-ink transition-colors duration-300">
+    <div className="min-h-screen bg-canvas text-ink font-sans selection:bg-surface-strong selection:text-ink transition-colors duration-300">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[70] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-primary focus:shadow-popover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[70] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-primary focus:shadow-popover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
       >
         {ui.skipToContent}
       </a>
       {!reduceMotion && (
         <motion.div
           aria-hidden="true"
-          className="fixed top-0 left-0 right-0 h-[2px] bg-accent origin-left z-[60]"
+          className="fixed top-0 left-0 right-0 h-[2px] bg-ink/85 origin-left z-[60]"
           style={{ scaleX }}
         />
       )}

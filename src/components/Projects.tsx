@@ -52,7 +52,7 @@ export default function Projects() {
         : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
 
   return (
-    <section id="projects" className="py-20 sm:py-24 px-4">
+    <section id="projects" className="py-14 sm:py-20 lg:py-24 px-4 bg-canvas">
       <div className="max-w-7xl mx-auto">
         <SectionHeading subtitle={ui.projectsSubtitle}>
           {filter === "featured" ? ui.featuredProjects : ui.projects}
@@ -71,16 +71,16 @@ export default function Projects() {
                 type="button"
                 onClick={() => setFilter(chip.key)}
                 aria-pressed={active}
-                className={`inline-flex min-h-10 sm:min-h-9 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
+                className={`inline-flex min-h-10 sm:min-h-9 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-150 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                   active
-                    ? "bg-primary text-on-primary"
-                    : "bg-surface text-ink-muted border border-hairline hover:text-ink hover:border-control-border"
+                    ? "bg-primary text-on-primary shadow-card"
+                    : "bg-surface-card text-muted border border-hairline hover:bg-surface hover:text-ink hover:border-control-border"
                 }`}
               >
                 {chip.label}
                 <span
                   className={`font-mono text-xs tabular-nums ${
-                    active ? "text-on-primary/80" : "text-ink-subtle"
+                    active ? "text-on-primary/80" : "text-muted-soft"
                   }`}
                 >
                   {chip.count}
@@ -101,9 +101,9 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: reduceMotion ? 0 : 0.3 }}
-                className="group flex flex-col overflow-hidden bg-surface border border-hairline-soft rounded-xl shadow-whisper hover:border-hairline transition-colors duration-200"
+                className="group flex flex-col overflow-hidden bg-surface border border-hairline rounded-xl shadow-card cal-card-hover"
               >
-                <div className={`aspect-video shrink-0 overflow-hidden border-b border-hairline-soft ${COVER_BG}`}>
+                <div className={`aspect-video shrink-0 overflow-hidden border-b border-hairline ${COVER_BG}`}>
                   {project.link ? (
                     <a
                       href={project.link}
@@ -120,7 +120,7 @@ export default function Projects() {
                           width={project.imageSize?.[0]}
                           height={project.imageSize?.[1]}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                          className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.025]"
                         />
                       ) : (
                         <ProjectCover name={project.cover} />
@@ -133,7 +133,7 @@ export default function Projects() {
                       width={project.imageSize?.[0]}
                       height={project.imageSize?.[1]}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.025]"
                     />
                   ) : (
                     <ProjectCover name={project.cover} />
@@ -145,20 +145,20 @@ export default function Projects() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-surface-subtle border border-hairline-soft px-2.5 py-0.5 text-xs font-medium text-ink-muted"
+                        className="rounded-full bg-surface-card border border-hairline px-2.5 py-0.5 text-xs font-medium text-muted"
                       >
                         {t(PROJECT_TAGS[tag])}
                       </span>
                     ))}
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-medium mb-2.5 text-ink group-hover:text-accent transition-colors leading-snug">
+                  <h3 className="text-lg sm:text-xl font-semibold mb-2.5 text-ink leading-snug">
                     {project.link ? (
                       <a
                         href={project.link}
                         target="_blank"
                         rel="noreferrer"
-                        className="rounded-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                        className="rounded-sm hover:text-brand hover:underline underline-offset-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                       >
                         {project.title}
                       </a>
@@ -167,16 +167,16 @@ export default function Projects() {
                     )}
                   </h3>
 
-                  <p className="text-ink-muted mb-6 text-sm leading-relaxed flex-1">
+                  <p className="text-body mb-6 text-sm leading-relaxed flex-1">
                     {t(project.description)}
                   </p>
 
                   <div className="flex flex-wrap gap-2 mb-5">
                     {project.tech.map((tech, j) => {
                       const url = TECH_URLS[tech];
-                      const cls = "inline-flex items-center gap-1.5 px-2.5 py-1 bg-surface-subtle border border-hairline-soft text-ink-muted text-xs font-mono rounded-md hover:bg-surface-tonal hover:text-ink hover:border-hairline transition-colors";
+                      const cls = "inline-flex items-center gap-1.5 px-2.5 py-1 bg-surface-card border border-hairline text-body text-xs font-mono rounded-md transition-all duration-150 hover:-translate-y-[1px] hover:bg-surface hover:text-ink hover:border-control-border hover:shadow-card";
                       return url ? (
-                        <a key={j} href={url} target="_blank" rel="noreferrer" className={`${cls} focus:outline-none focus-visible:ring-2 focus-visible:ring-accent`}>
+                        <a key={j} href={url} target="_blank" rel="noreferrer" className={`${cls} focus:outline-none focus-visible:ring-2 focus-visible:ring-brand`}>
                           <TechIcon name={tech} className="text-[13px]" />
                           {tech}
                         </a>
@@ -196,7 +196,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${ui.open} ${project.title}`}
-                        className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-surface-subtle border border-hairline-soft px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-tonal hover:border-hairline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                        className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-surface-card border border-hairline px-4 py-2 text-sm font-semibold text-ink transition-all duration-150 group-hover:border-control-border hover:bg-primary hover:text-on-primary hover:border-primary active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                       >
                         {isGithub ? (
                           <SiGithub width={15} height={15} aria-hidden="true" />
@@ -218,7 +218,7 @@ export default function Projects() {
             <button
               type="button"
               onClick={() => setFilter("all")}
-              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-control-border bg-surface px-6 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-subtle hover:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-control-border bg-surface px-6 py-2.5 text-sm font-semibold text-ink shadow-card transition-all duration-150 hover:-translate-y-[1px] hover:bg-surface-card hover:border-ink hover:shadow-card-hover active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               {ui.viewAllProjects} ({PROJECTS.length})
             </button>

@@ -1,48 +1,49 @@
 ---
-version: "DESIGN.md Pro"
-name: Perplexity Portfolio Theme (WCAG-Verified Light & Dark)
+version: alpha
+name: Cal.com Portfolio Theme (WCAG-Verified Light & Dark)
 analyzedBy: getdesign.md
 license: "getdesign.md License — https://getdesign.md/license"
-# Third-party analysis, not affiliated with Perplexity. Keep the analyzedBy and license lines when copying or sharing this file.
-description: "Perplexity-inspired editorial design language adapted for a bilingual (EN/VI) Business Intelligence & Data Engineer portfolio — near-white canvas (#fbfbfb), deep teal-navy ink (#0b2833), translucent ink hairlines, graphite primary actions (#252525), rationed Perplexity teal accents (#016a71), and two-voice Newsreader + Inter + JetBrains Mono typography."
-dial: "ENERGY 1 / RHYTHM 2 / MOTION 1"
+# Third-party analysis, not affiliated with Cal.com. Keep the analyzedBy and license lines when copying or sharing this file.
+description: "Cal.com-inspired modern SaaS design language adapted for a bilingual (EN/VI) Business Intelligence & Data Engineer portfolio — crisp white canvas (#ffffff), neutral soft bands (#f8f9fa) and feature cards (#f5f5f5), near-black primary CTAs (#111111), geometric Plus Jakarta Sans display typography paired with Inter UI/body and JetBrains Mono technical metadata, pill-in-pill navigation, calibrated tactile hover physics, and a signature dark footer (#101010)."
+dial: "ENERGY 1 / RHYTHM 2 / MOTION 2"
 ---
 
 ## Design Read
 
-Personal portfolio for technical recruiters and hiring managers (BI & Data Engineering), using Perplexity's editorial teal-navy and bookish-serif design language, dial **ENERGY 1 / RHYTHM 2 / MOTION 1**.
+Personal portfolio for technical recruiters and hiring managers (BI & Data Engineering), using Cal.com's clean, friendly modern-SaaS monochrome language, dial **ENERGY 1 / RHYTHM 2 / MOTION 2**.
 
 ## Semantic Tokens (Light & Dark — WCAG AA Verified)
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `--color-canvas` | `#fbfbfb` | `#15171b` | Page canvas and primary sections |
-| `--color-surface` | `#ffffff` | `#1c1f24` | Cards, inputs, dropdown menus |
-| `--color-surface-subtle` | `#f3f3f3` | `#191c21` | Alternating section bands, icon tiles, SVG cover grounds |
-| `--color-surface-tonal` | `#ebebeb` | `#272b31` | Secondary tonal buttons, tech tags, active filter pills |
-| `--color-toggle-track` | `#eef1f1` | `#22262c` | Segmented tab track (`Experience / Education`) |
-| `--color-ink` | `#0b2833` | `#eceff0` | Headings, primary copy (replaces pure black) |
-| `--color-ink-muted` | `#475d65` | `#a8b6bc` | Descriptions, subtitles, nav links |
-| `--color-ink-subtle` | `#586f77` | `#8e9ea5` | Metadata, counters, captions, placeholders (tuned to >= 4.5:1 AA) |
-| `--color-primary` | `#252525` | `#eceff0` | Committed primary CTA fill (Graphite in Light, Chalk in Dark) |
-| `--color-on-primary` | `#fbfbfb` | `#15171b` | Labels on primary CTA fills |
-| `--color-accent` | `#016a71` | `#4cc9d6` | Rationed Perplexity Teal (status badges, company links, SVG focal data, focus rings) |
-| `--color-accent-tint` | `#dbeaea` | `#163338` | Soft fill behind teal status/verify badges |
-| `--color-positive` | `#016b1d` | `#5ad47a` | Confirmation states (`Copied`, `Message prepared`) |
-| `--color-positive-tint` | `#e6f4ea` | `#142e1d` | Soft fill behind confirmation states |
-| `--color-hairline` | `#d7dbdd` | `#2d333b` | Dividers, hover borders, outline controls |
-| `--color-hairline-soft` | `#eaeced` | `#242930` | Default card outlines and subtle section rules |
-| `--color-control-border` | `#6d8086` | `#65757d` | Form input and outline button borders (>= 3:1 WCAG 1.4.11) |
+| `--color-canvas` | `#ffffff` | `#101010` | Primary page floor |
+| `--color-surface` | `#ffffff` | `#171717` | White cards on soft bands, inputs, active nav pill |
+| `--color-surface-soft` | `#f8f9fa` | `#141414` | Alternating section bands, `nav-pill-group` track |
+| `--color-surface-card` | `#f5f5f5` | `#1e1e1e` | Feature cards, testimonial cards, badge pills, SVG cover grounds |
+| `--color-surface-strong` | `#e5e7eb` | `#2a2a2a` | Pill hover fill, stronger hairline dividers |
+| `--color-footer` | `#101010` | `#0a0a0a` | Signature dark footer closing every page |
+| `--color-ink` | `#111111` | `#f4f4f5` | Display headlines, card titles, primary text |
+| `--color-body` | `#374151` | `#d4d4d8` | Running body copy |
+| `--color-muted` | `#525866` | `#a1a1aa` | Subtitles, secondary descriptions, inactive nav links (>= 4.5:1 AA) |
+| `--color-muted-soft` | `#5c626d` | `#8e8e98` | Metadata, counters, placeholders (>= 4.5:1 AA on all surfaces) |
+| `--color-primary` | `#111111` | `#ffffff` | Committed primary CTA fill |
+| `--color-primary-hover` | `#262626` | `#e4e4e7` | Hover/active state for primary CTA |
+| `--color-on-primary` | `#ffffff` | `#111111` | Labels on primary CTA |
+| `--color-brand` | `#1d4ed8` | `#60a5fa` | Rationed inline link hover and focus accent |
+| `--color-success` | `#047857` | `#34d399` | Semantic verification & status (`openTo`, `Current`, `Verify`, `Copied`) |
+| `--color-success-tint` | `#ecfdf5` | `#0d2920` | Soft fill behind semantic status badges |
+| `--color-hairline` | `#e5e7eb` | `#262626` | Card outlines and table dividers |
+| `--color-hairline-soft` | `#f3f4f6` | `#1f1f1f` | Subtle section borders |
+| `--color-control-border` | `#8a8f98` | `#6b6b73` | Form input, outline button, and hovered card borders (>= 3:1 WCAG 1.4.11) |
 
-## Typography (Two-Voice + Vietnamese Support)
+## Typography (Vietnamese-Native Modern SaaS Stack)
 
-- **Editorial Serif (`Newsreader`, 400/500)**: Hero H1, section H2 headings, header/footer wordmark, and editorial recommendation quotes. Hierarchy comes from switching to serif and scale, not bold weight.
-- **Interface Sans (`Inter`, 400/500/600)**: Navigation, buttons, tabs, filter pills, card H3 titles, body copy, and forms.
-- **Technical Mono (`JetBrains Mono`, 400/500)**: Tabular counts, dates, grades, and technology tags only.
+- **Display (`Plus Jakarta Sans`, 600, tight negative tracking `-0.025em` to `-0.035em`)**: Wordmark, Hero H1, Section H2 headings — geometric stand-in for Cal Sans with full Vietnamese diacritic support.
+- **UI & Body (`Inter`, 400/500/600)**: Card titles, navigation, buttons, tabs, body paragraphs, and forms.
+- **Technical Mono (`JetBrains Mono`, 400/500)**: Tabular counts, dates, grades, and tech tags.
 
-## Shapes, Elevation & Restraint
+## Calibrated 3-Tier Hover & Motion System
 
-- **Radius hierarchy**: `rounded-xl` (12px) for cards and hero buttons; `rounded-lg` (8px) for standard buttons and inputs; `rounded-md` (6px) for tech tags; `rounded-full` for segmented tabs, filter pills, status badges, and round icon buttons.
-- **Elevation**: White cards (`--color-surface`) on `--color-canvas` with `1px --color-hairline-soft` and a whisper shadow (`0 1px 2px rgba(11, 40, 51, 0.05)`). No heavy colored drop shadows or floating spring lifts on reading cards.
-- **Glassmorphism cap**: `backdrop-blur-md` on the sticky header when scrolled only.
-- **Motion**: No infinite loops (`animate-bounce` removed); subtle entrance transitions honoring `prefers-reduced-motion`.
+- **Tier 1 (Interactive Cards — `Projects`, `Timeline`, `Certifications`, `About` pillars, `Connect` info cards)**: Crisp `-2.5px` lift over `200ms cubic-bezier(0.22, 1, 0.36, 1)`, neutral Level-2 elevation shadow, and subtle border sharpening.
+- **Tier 2 (Buttons, Nav Pills, Filter Chips, Social Icons, Tech Pills)**: Subtle `-1px` to `-2px` lift + tactile press `active:scale-[0.98]`; individual pill hover instead of flashing whole tag rows at once.
+- **Tier 3 (Large Reading/Form Containers — `Skills` matrix, `Recommendations` quote, `Connect` form)**: Grounded outer frame while interactive children respond crisply.

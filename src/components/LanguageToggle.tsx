@@ -70,7 +70,7 @@ export default function LanguageToggle() {
           screens, where otherwise nothing would announce the current language.
         */
         aria-label={`${ui.language}: ${current.name}`}
-        className="flex h-10 sm:h-8 items-center gap-1.5 rounded-lg border border-hairline bg-surface px-2.5 text-sm font-medium text-ink shadow-whisper transition-colors hover:bg-surface-subtle hover:border-control-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+        className="flex h-10 sm:h-8 items-center gap-1.5 rounded-lg border border-hairline bg-surface px-2.5 text-sm font-medium text-ink shadow-card transition-all duration-150 hover:bg-surface-card hover:border-control-border active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
       >
         <Globe size={16} aria-hidden="true" className="shrink-0" />
         {/* Dropped below `sm`, where the header already carries three controls. */}
@@ -104,10 +104,10 @@ export default function LanguageToggle() {
                   role="menuitemradio"
                   aria-checked={selected}
                   onClick={() => choose(option.code)}
-                  className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
                     selected
-                      ? "bg-surface-subtle font-medium text-ink"
-                      : "text-ink-muted hover:bg-surface-subtle/60 hover:text-ink"
+                      ? "bg-surface-card font-semibold text-ink"
+                      : "text-muted hover:bg-surface-soft hover:text-ink"
                   }`}
                 >
                   {option.name}
@@ -115,7 +115,7 @@ export default function LanguageToggle() {
                     <Check
                       size={15}
                       aria-hidden="true"
-                      className="shrink-0 text-accent"
+                      className="shrink-0 text-ink"
                     />
                   )}
                 </button>

@@ -42,7 +42,7 @@ export default function ThemeToggle() {
       role="switch"
       aria-checked={isDark}
       aria-label={ui.darkMode}
-      className="flex h-10 w-10 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-whisper transition-colors hover:bg-surface-subtle hover:border-control-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+      className="flex h-10 w-10 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-card transition-all duration-150 hover:bg-surface-card hover:border-control-border active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
     >
       {/*
         Keyed on the mode, so React swaps the element and the entrance replays.

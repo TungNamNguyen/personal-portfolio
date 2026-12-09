@@ -9,14 +9,17 @@ import SectionHeading from "./SectionHeading";
 import { SITE } from "../constants";
 import { useLang } from "../i18n";
 
-const cardClass =
-  "rounded-xl border border-hairline-soft bg-surface p-5 sm:p-6 shadow-whisper transition-colors";
+const infoCardClass =
+  "rounded-xl border border-hairline bg-surface-card p-5 sm:p-6 cal-card-hover";
+
+const formCardClass =
+  "rounded-xl border border-hairline bg-surface p-5 sm:p-6 shadow-card";
 
 const inputClass =
-  "w-full rounded-lg border border-control-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20";
+  "w-full rounded-lg border border-control-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-soft transition-colors focus:border-ink focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ink/10";
 
 const profilePillClass =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg border border-hairline-soft bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink whitespace-nowrap transition-colors hover:border-hairline hover:bg-surface-tonal focus:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-xs font-medium text-ink whitespace-nowrap shadow-card transition-all duration-150 hover:-translate-y-[1px] hover:border-control-border hover:bg-surface-soft hover:shadow-card-hover active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand";
 
 export default function Connect() {
   const reduceMotion = useReducedMotion();
@@ -95,7 +98,7 @@ export default function Connect() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: reduceMotion ? 0 : 0.4 }}
-      className="py-20 sm:py-24 px-4"
+      className="py-14 sm:py-20 lg:py-24 px-4 bg-canvas"
     >
       <div className="max-w-6xl mx-auto">
         <SectionHeading subtitle={ui.connectBody}>{ui.getInTouch}</SectionHeading>
@@ -103,18 +106,18 @@ export default function Connect() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <div className="lg:col-span-5 flex flex-col gap-4">
             {SITE.email && (
-              <div className={`${cardClass} flex-1 flex items-center justify-between gap-3`}>
+              <div className={`${infoCardClass} flex-1 flex items-center justify-between gap-3`}>
                 <div className="flex items-center gap-4 min-w-0">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline-soft bg-surface-subtle text-ink">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-card">
                     <Mail size={20} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-base font-medium text-ink mb-0.5">
+                    <h3 className="text-base font-semibold text-ink mb-0.5">
                       {ui.email}
                     </h3>
                     <a
                       href={`mailto:${SITE.email}`}
-                      className="text-sm text-ink-muted hover:text-accent hover:underline break-all transition-colors"
+                      className="text-sm text-muted hover:text-brand hover:underline underline-offset-4 break-all transition-colors"
                     >
                       {SITE.email}
                     </a>
@@ -126,10 +129,10 @@ export default function Connect() {
                   onClick={handleCopyEmail}
                   aria-label={copied ? ui.copied : ui.copyEmail}
                   title={copied ? ui.copied : ui.copyEmail}
-                  className={`inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+                  className={`inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card ${
                     copied
-                      ? "border-positive/30 bg-positive-tint text-positive"
-                      : "border-hairline bg-surface-subtle text-ink-muted hover:border-control-border hover:bg-surface-tonal hover:text-ink"
+                      ? "border-success/30 bg-success-tint text-success"
+                      : "border-hairline bg-surface text-muted shadow-card hover:border-control-border hover:text-ink"
                   }`}
                 >
                   {copied ? (
@@ -144,27 +147,27 @@ export default function Connect() {
               </div>
             )}
 
-            <div className={`${cardClass} flex-1 flex items-center gap-4`}>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline-soft bg-surface-subtle text-ink">
+            <div className={`${infoCardClass} flex-1 flex items-center gap-4`}>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-card">
                 <MapPin size={20} aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-base font-medium text-ink mb-0.5">
+                <h3 className="text-base font-semibold text-ink mb-0.5">
                   {ui.locationLabel}
                 </h3>
-                <p className="text-sm text-ink-muted">
+                <p className="text-sm text-muted">
                   {t(SITE.location)}
                 </p>
               </div>
             </div>
 
             {profiles.length > 0 && (
-              <div className={`${cardClass} flex-1 flex items-center gap-4`}>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline-soft bg-surface-subtle text-ink">
+              <div className={`${infoCardClass} flex-1 flex items-center gap-4`}>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-card">
                   <Globe size={20} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-medium text-ink mb-2.5">
+                  <h3 className="text-base font-semibold text-ink mb-2.5">
                     {ui.profilesLabel}
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
@@ -187,8 +190,8 @@ export default function Connect() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className={`${cardClass} h-full sm:p-8 flex flex-col justify-between`}>
-              <h3 className="text-lg sm:text-xl font-medium text-ink mb-6">
+            <div className={`${formCardClass} h-full sm:p-8 flex flex-col justify-between`}>
+              <h3 className="text-lg sm:text-xl font-semibold text-ink mb-6">
                 {ui.sendAMessage}
               </h3>
 
@@ -274,7 +277,7 @@ export default function Connect() {
                 {submitted && (
                   <div
                     role="status"
-                    className="flex items-start gap-2.5 rounded-lg border border-positive/25 bg-positive-tint px-4 py-3 text-sm text-positive"
+                    className="flex items-start gap-2.5 rounded-lg border border-success/25 bg-success-tint px-4 py-3 text-sm text-success"
                   >
                     <CheckCircle2 size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
                     <p>
@@ -292,7 +295,7 @@ export default function Connect() {
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-on-primary shadow-card transition-all duration-150 hover:-translate-y-[1px] hover:bg-primary-hover hover:shadow-card-hover active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   <Send size={16} aria-hidden="true" />
                   {ui.sendMessage}

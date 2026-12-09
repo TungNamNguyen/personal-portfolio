@@ -8,9 +8,9 @@ import { useResumeDownload } from "../resumeDownload";
 import { useLang } from "../i18n";
 
 const buttonBase =
-  "inline-flex w-full sm:w-auto min-h-12 items-center justify-center gap-2 px-7 py-3 rounded-xl text-sm sm:text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
+  "inline-flex w-full sm:w-auto min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
-const resumeClass = `${buttonBase} border border-control-border bg-surface text-ink hover:bg-surface-subtle hover:border-ink`;
+const resumeClass = `${buttonBase} border border-control-border bg-surface text-ink shadow-card hover:-translate-y-[1px] hover:bg-surface-card hover:border-ink hover:shadow-card-hover active:translate-y-0`;
 
 const SOCIALS = [
   { label: "GitHub", href: SITE.github, external: true, Icon: SiGithub },
@@ -19,7 +19,7 @@ const SOCIALS = [
 ].filter((social) => social.href);
 
 const socialLink =
-  "flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full text-ink-muted border border-hairline bg-surface transition-colors hover:bg-surface-subtle hover:text-ink hover:border-control-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
+  "flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full text-muted border border-hairline bg-surface shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface-card hover:text-ink hover:border-control-border hover:shadow-card-hover active:translate-y-0 active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
@@ -30,35 +30,35 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-svh flex flex-col justify-center items-center px-4 pt-20 pb-10 sm:pt-24 sm:pb-16 bg-canvas"
+      className="flex flex-col justify-center items-center px-4 pt-28 pb-14 sm:pt-32 sm:pb-20 lg:min-h-[88svh] bg-canvas"
     >
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduceMotion ? 0 : 0.4 }}
-        className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8"
+        className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-7"
       >
-        <div className="space-y-4">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal tracking-[-0.015em] text-ink leading-[1.08]">
+        <div className="space-y-3.5">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.035em] text-ink leading-[1.06]">
             {ui.heroGreeting}
-            <span className="text-accent">{SITE.name}</span>
+            {SITE.name}
           </h1>
 
-          <p className="text-lg sm:text-2xl font-normal text-ink-muted">
+          <p className="text-lg sm:text-xl font-medium text-muted">
             {t(SITE.role)} @ {SITE.company}
           </p>
 
           {openTo && (
             <div className="pt-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-tint px-3 py-1 text-xs font-medium text-accent">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-success/20 bg-success-tint px-3 py-1 text-xs font-medium text-success">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-success" />
                 {openTo}
               </span>
             </div>
           )}
         </div>
 
-        <p className="text-base sm:text-lg text-ink-muted max-w-2xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-lg text-body max-w-2xl mx-auto leading-relaxed">
           {t(SITE.bio)}
         </p>
 
@@ -71,7 +71,7 @@ export default function Hero() {
           <motion.a
             whileTap={reduceMotion ? undefined : { scale: 0.98 }}
             href="#projects"
-            className={`${buttonBase} bg-primary text-on-primary hover:opacity-90`}
+            className={`${buttonBase} bg-primary text-on-primary shadow-card hover:-translate-y-[1px] hover:bg-primary-hover hover:shadow-card-hover active:translate-y-0`}
           >
             {ui.viewMyWork}
           </motion.a>
@@ -123,11 +123,11 @@ export default function Hero() {
           )}
         </div>
 
-        <div className="pt-4 sm:pt-10">
+        <div className="pt-4 sm:pt-8">
           <a
             href="#about"
             aria-label={ui.aboutMe}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-subtle hover:text-ink hover:translate-y-0.5 transition-[color,transform] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-soft hover:text-ink hover:translate-y-0.5 transition-[color,transform] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
             <ArrowDown size={20} aria-hidden="true" />
           </a>

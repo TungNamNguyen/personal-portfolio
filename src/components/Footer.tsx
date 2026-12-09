@@ -7,7 +7,7 @@ import { useResumeDownload } from "../resumeDownload";
 import { useLang } from "../i18n";
 
 const socialButtonClass =
-  "flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink-muted transition-colors hover:border-control-border hover:bg-surface-tonal hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-subtle";
+  "flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#d4d4d8] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:text-white active:translate-y-0 active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-footer";
 
 export default function Footer() {
   const { t, ui } = useLang();
@@ -20,15 +20,15 @@ export default function Footer() {
   ].filter((item) => item.href);
 
   return (
-    <footer className="border-t border-hairline-soft bg-surface-subtle/75 py-12 px-4 transition-colors duration-300">
+    <footer className="border-t border-white/10 bg-footer text-[#a1a1aa] py-14 px-4 transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-4">
             <div>
-              <h3 className="font-serif font-normal text-xl tracking-[-0.01em] text-ink">
+              <h3 className="font-display font-semibold text-lg tracking-[-0.03em] text-white">
                 {SITE.name}
               </h3>
-              <p className="text-sm font-normal text-ink-muted mt-0.5">
+              <p className="text-sm font-normal text-[#a1a1aa] mt-0.5">
                 {t(SITE.role)} @ {SITE.company}
               </p>
             </div>
@@ -61,7 +61,7 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-sm font-medium text-ink">
+            <h3 className="text-sm font-semibold text-white">
               {ui.quickLinks}
             </h3>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm max-w-xs">
@@ -69,7 +69,7 @@ export default function Footer() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="text-ink-muted hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                    className="text-[#a1a1aa] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
                   >
                     {t(item.label)}
                   </a>
@@ -79,12 +79,12 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-sm font-medium text-ink">
+            <h3 className="text-sm font-semibold text-white">
               {ui.resources}
             </h3>
-            <div className="space-y-2.5 text-sm text-ink-muted">
+            <div className="space-y-2.5 text-sm text-[#a1a1aa]">
               <p className="inline-flex items-center gap-2">
-                <MapPin size={14} aria-hidden="true" className="shrink-0 text-accent" />
+                <MapPin size={14} aria-hidden="true" className="shrink-0 text-[#d4d4d8]" />
                 <span>{t(SITE.location)}</span>
               </p>
 
@@ -95,12 +95,12 @@ export default function Footer() {
                     download={filename}
                     type="application/pdf"
                     onClick={onResumeClick}
-                    className="inline-flex items-center gap-2 hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                    className="inline-flex items-center gap-2 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
                   >
                     {preparing ? (
-                      <LoaderCircle size={14} aria-hidden="true" className="animate-spin text-accent" />
+                      <LoaderCircle size={14} aria-hidden="true" className="animate-spin text-[#d4d4d8]" />
                     ) : (
-                      <Download size={14} aria-hidden="true" className="text-accent" />
+                      <Download size={14} aria-hidden="true" className="text-[#d4d4d8]" />
                     )}
                     <span>{ui.downloadResume}</span>
                   </a>
@@ -113,9 +113,9 @@ export default function Footer() {
                     href={SITE.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                    className="inline-flex items-center gap-2 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
                   >
-                    <ExternalLink size={14} aria-hidden="true" className="text-accent" />
+                    <ExternalLink size={14} aria-hidden="true" className="text-[#d4d4d8]" />
                     <span>{ui.sourceOnGithub}</span>
                   </a>
                 </div>
@@ -124,7 +124,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-hairline-soft mt-10 pt-8 text-center font-mono text-xs text-ink-subtle">
+        <div className="border-t border-white/10 mt-10 pt-8 text-center font-mono text-xs text-[#a1a1aa]">
           <p>
             © {new Date().getFullYear()} {SITE.name}. {ui.allRightsReserved}
           </p>
