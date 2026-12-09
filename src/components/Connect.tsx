@@ -108,7 +108,7 @@ export default function Connect() {
             {SITE.email && (
               <div className={`${infoCardClass} flex-1 flex items-center justify-between gap-3`}>
                 <div className="flex items-center gap-4 min-w-0">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-card">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand-tint text-brand">
                     <Mail size={20} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -148,7 +148,7 @@ export default function Connect() {
             )}
 
             <div className={`${infoCardClass} flex-1 flex items-center gap-4`}>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-card">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand-tint text-brand">
                 <MapPin size={20} aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -163,7 +163,7 @@ export default function Connect() {
 
             {profiles.length > 0 && (
               <div className={`${infoCardClass} flex-1 flex items-center gap-4`}>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-card">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand-tint text-brand">
                   <Globe size={20} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">

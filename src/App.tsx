@@ -33,7 +33,7 @@ export default function App() {
       {!reduceMotion && (
         <motion.div
           aria-hidden="true"
-          className="fixed top-0 left-0 right-0 h-[2px] bg-ink/85 origin-left z-[60]"
+          className="fixed top-0 left-0 right-0 h-[2px] bg-brand origin-left z-[60]"
           style={{ scaleX }}
         />
       )}

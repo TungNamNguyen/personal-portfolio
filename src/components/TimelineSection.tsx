@@ -116,7 +116,7 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
                     }`}
                   />
                 ) : (
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface-card text-ink">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand-tint text-brand">
                     {subtitleIcon}
                   </span>
                 )}
@@ -126,13 +126,13 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
                     href={entry.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-sm text-lg font-semibold text-ink hover:text-brand hover:underline underline-offset-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex items-center gap-1 rounded-sm text-lg font-semibold text-brand hover:underline underline-offset-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     {t(entry.subtitle)}
-                    <ExternalLink size={13} aria-hidden="true" className="shrink-0 opacity-65" />
+                    <ExternalLink size={13} aria-hidden="true" className="shrink-0 opacity-75" />
                   </a>
                 ) : (
-                  <span className="text-lg font-semibold text-ink">
+                  <span className="text-lg font-semibold text-brand">
                     {t(entry.subtitle)}
                   </span>
                 )}
@@ -225,7 +225,7 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
                   <Award
                     size={17}
                     aria-hidden="true"
-                    className="mt-0.5 shrink-0 text-ink"
+                    className="mt-0.5 shrink-0 text-brand"
                   />
                   <div className="min-w-0">
                     <p className="text-sm leading-snug text-body">

@@ -45,7 +45,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-lg sm:text-xl font-medium text-muted">
-            {t(SITE.role)} @ {SITE.company}
+            {t(SITE.role)} @ <span className="text-brand">{SITE.company}</span>
           </p>
 
           {openTo && (

@@ -46,7 +46,7 @@ export default function Skills() {
                   <dt
                     className={`flex items-center gap-2.5 pb-2 text-ink sm:pr-8 ${i === last ? "sm:pb-0" : "sm:pb-5"} ${openRow}`}
                   >
-                    <span className="shrink-0 text-muted">{category.icon}</span>
+                    <span className="shrink-0 text-brand">{category.icon}</span>
                     <span className="font-sans text-sm font-semibold">
                       {t(category.name)}
                     </span>

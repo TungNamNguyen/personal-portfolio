@@ -104,7 +104,7 @@ export default function Experience() {
                   <span
                     className={`font-mono text-xs tabular-nums ${
                       selected
-                        ? "text-ink"
+                        ? "text-brand"
                         : "text-muted-soft"
                     }`}
                   >

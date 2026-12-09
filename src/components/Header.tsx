@@ -8,7 +8,7 @@ import { useResumeDownload } from "../resumeDownload";
 import { useLang } from "../i18n";
 
 const linkClass =
-  "rounded-full transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
+  "rounded-sm transition-colors hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
 /** Highlights whichever section currently occupies the top of the viewport. */
 function useActiveSection() {
@@ -105,16 +105,16 @@ export default function Header() {
           {SITE.name}
         </a>
 
-        <nav className="xl:col-start-2 hidden lg:flex items-center gap-0.5 xl:gap-1 rounded-full border border-hairline bg-surface-soft p-1 text-sm font-medium text-muted">
+        <nav className="xl:col-start-2 hidden lg:flex items-center lg:gap-5 xl:gap-6 text-sm font-medium text-muted">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               aria-current={activeSection === item.id ? "true" : undefined}
-              className={`whitespace-nowrap px-3 py-1 ${linkClass} ${
+              className={`relative whitespace-nowrap py-1 ${linkClass} ${
                 activeSection === item.id
-                  ? "bg-surface text-ink shadow-card"
-                  : "hover:bg-surface-card/70"
+                  ? "text-brand font-semibold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:rounded-full after:bg-brand"
+                  : ""
               }`}
             >
               {t(item.label)}
@@ -182,7 +182,7 @@ export default function Header() {
                   aria-current={activeSection === item.id ? "true" : undefined}
                   className={`flex min-h-11 items-center rounded-lg px-3 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
                     activeSection === item.id
-                      ? "bg-surface-card text-ink font-semibold"
+                      ? "bg-brand-tint text-brand font-semibold"
                       : "hover:bg-surface-soft hover:text-ink"
                   }`}
                 >

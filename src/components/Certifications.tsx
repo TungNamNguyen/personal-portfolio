@@ -44,7 +44,7 @@ export default function Certifications() {
                   />
 
                   <div className="min-w-0">
-                    <span className="block text-sm font-medium text-muted">
+                    <span className="block text-sm font-medium text-brand">
                       {cert.issuer}
                     </span>
                     <h3 className="text-base sm:text-lg font-semibold text-ink leading-snug">

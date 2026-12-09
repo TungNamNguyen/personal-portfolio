@@ -57,7 +57,7 @@ export default function About() {
                 className="rounded-xl border border-hairline bg-surface-card p-6 cal-card-hover"
               >
                 <div className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-card">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand-tint text-brand">
                     <Icon size={20} aria-hidden="true" />
                   </span>
                   <div>
