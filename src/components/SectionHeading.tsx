@@ -6,17 +6,17 @@ type Props = {
 };
 
 /**
- * Centered section heading adapted from the Figma template using the
- * portfolio's slate/blue typography scale.
+ * Centered section heading using Perplexity's editorial serif display scale
+ * paired with a neutral sans subtitle.
  */
 export default function SectionHeading({ children, subtitle }: Props) {
   return (
     <div className="text-center mb-12 sm:mb-16 space-y-3">
-      <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">
+      <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.01em] leading-[1.15] text-ink">
         {children}
       </h2>
       {subtitle && (
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-lg text-ink-muted max-w-2xl mx-auto leading-relaxed">
           {subtitle}
         </p>
       )}

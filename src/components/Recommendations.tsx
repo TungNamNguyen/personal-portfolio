@@ -25,26 +25,25 @@ export default function Recommendations() {
             key={i}
             initial={reduceMotion ? false : { opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            whileHover={reduceMotion ? undefined : { y: -4, transition: { type: "spring", stiffness: 300, damping: 20 } }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: reduceMotion ? 0 : 0.4 }}
-            className="relative rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none dark:hover:border-blue-900/50"
+            className="relative rounded-xl border border-hairline-soft bg-surface p-6 sm:p-8 shadow-whisper"
           >
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10">
               <blockquote
                 lang={lang}
-                className="relative space-y-4 text-base leading-relaxed text-slate-600 sm:flex-1 dark:text-slate-300"
+                className="relative space-y-4 font-serif text-[17px] leading-[1.7] text-ink sm:flex-1"
               >
                 {rec.paragraphs.map((paragraph, j) => (
                   <p key={j}>{t(paragraph)}</p>
                 ))}
               </blockquote>
 
-              <figcaption className="flex items-center gap-4 border-t border-slate-200 pt-5 sm:w-52 sm:shrink-0 sm:flex-col sm:items-start sm:gap-3 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0 dark:border-slate-700">
+              <figcaption className="flex items-center gap-4 border-t border-hairline-soft pt-5 sm:w-52 sm:shrink-0 sm:flex-col sm:items-start sm:gap-3 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
                 <Quote
                   aria-hidden="true"
-                  size={28}
-                  className="hidden text-blue-100 sm:block dark:text-blue-900/40"
+                  size={24}
+                  className="hidden text-hairline sm:block"
                 />
 
                 {rec.photo ? (
@@ -54,12 +53,12 @@ export default function Recommendations() {
                     width={48}
                     height={48}
                     loading="lazy"
-                    className="h-12 w-12 shrink-0 rounded-full object-cover ring-1 ring-slate-900/10 dark:ring-white/15"
+                    className="h-12 w-12 shrink-0 rounded-full object-cover ring-1 ring-ink/10"
                   />
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-50 font-semibold text-blue-700 dark:bg-blue-900/25 dark:text-blue-300"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-tint font-medium text-accent"
                   >
                     {rec.name
                       .split(" ")
@@ -75,21 +74,21 @@ export default function Recommendations() {
                       href={rec.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 rounded-sm font-semibold text-slate-900 hover:text-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:text-white dark:hover:text-blue-400 dark:focus-visible:ring-offset-slate-800"
+                      className="inline-flex items-center gap-1 rounded-sm font-medium text-ink hover:text-accent hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                     >
                       {rec.name}
-                      <ExternalLink size={13} aria-hidden="true" className="shrink-0 opacity-70" />
+                      <ExternalLink size={13} aria-hidden="true" className="shrink-0 opacity-75" />
                     </a>
                   ) : (
-                    <span className="font-semibold text-slate-900 dark:text-white">{rec.name}</span>
+                    <span className="font-medium text-ink">{rec.name}</span>
                   )}
 
-                  <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+                  <p className="mt-0.5 text-sm text-ink-muted">
                     {t(rec.title)} {ui.at} {rec.company}
                   </p>
 
                   {ui.translatedQuote && (
-                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-500">
+                    <p className="mt-1.5 text-xs text-ink-subtle">
                       {ui.translatedQuote}
                     </p>
                   )}

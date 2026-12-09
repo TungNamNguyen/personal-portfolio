@@ -70,7 +70,7 @@ export default function LanguageToggle() {
           screens, where otherwise nothing would announce the current language.
         */
         aria-label={`${ui.language}: ${current.name}`}
-        className="flex h-9 sm:h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-sm font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-offset-slate-900"
+        className="flex h-10 sm:h-8 items-center gap-1.5 rounded-lg border border-hairline bg-surface px-2.5 text-sm font-medium text-ink shadow-whisper transition-colors hover:bg-surface-subtle hover:border-control-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
       >
         <Globe size={16} aria-hidden="true" className="shrink-0" />
         {/* Dropped below `sm`, where the header already carries three controls. */}
@@ -92,7 +92,7 @@ export default function LanguageToggle() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
             transition={{ duration: reduceMotion ? 0 : 0.15 }}
-            className="absolute right-0 top-full z-50 mt-2 min-w-44 rounded-xl border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:shadow-black/40"
+            className="absolute right-0 top-full z-50 mt-2 min-w-44 rounded-xl border border-hairline bg-surface p-1 shadow-popover"
           >
             {OPTIONS.map((option) => {
               const selected = option.code === lang;
@@ -104,10 +104,10 @@ export default function LanguageToggle() {
                   role="menuitemradio"
                   aria-checked={selected}
                   onClick={() => choose(option.code)}
-                  className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                  className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     selected
-                      ? "bg-slate-100 font-semibold text-slate-900 dark:bg-slate-700 dark:text-white"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700/50 dark:hover:text-white"
+                      ? "bg-surface-subtle font-medium text-ink"
+                      : "text-ink-muted hover:bg-surface-subtle/60 hover:text-ink"
                   }`}
                 >
                   {option.name}
@@ -115,7 +115,7 @@ export default function LanguageToggle() {
                     <Check
                       size={15}
                       aria-hidden="true"
-                      className="shrink-0 text-blue-600 dark:text-blue-400"
+                      className="shrink-0 text-accent"
                     />
                   )}
                 </button>

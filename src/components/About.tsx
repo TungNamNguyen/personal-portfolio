@@ -38,10 +38,10 @@ export default function About() {
             transition={{ duration: reduceMotion ? 0 : 0.35 }}
             className="space-y-6"
           >
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-base">
+            <p className="text-ink-muted leading-relaxed text-base">
               {ui.aboutParagraph1}
             </p>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-base">
+            <p className="text-ink-muted leading-relaxed text-base">
               {ui.aboutParagraph2}
             </p>
           </motion.div>
@@ -54,17 +54,17 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: reduceMotion ? 0 : 0.3, delay: reduceMotion ? 0 : index * 0.06 }}
-                className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-6 shadow-sm transition-colors hover:border-blue-200 dark:hover:border-blue-900/50"
+                className="rounded-xl border border-hairline-soft bg-surface p-6 shadow-whisper transition-colors hover:border-hairline"
               >
                 <div className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-hairline-soft bg-surface-subtle text-ink">
                     <Icon size={20} aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-1.5">
+                    <h3 className="text-base font-medium text-ink mb-1.5">
                       {title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p className="text-sm leading-relaxed text-ink-muted">
                       {description}
                     </p>
                   </div>

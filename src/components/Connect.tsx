@@ -10,13 +10,13 @@ import { SITE } from "../constants";
 import { useLang } from "../i18n";
 
 const cardClass =
-  "rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm transition-colors dark:border-slate-700 dark:bg-slate-800 dark:shadow-none";
+  "rounded-xl border border-hairline-soft bg-surface p-5 sm:p-6 shadow-whisper transition-colors";
 
 const inputClass =
-  "w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900/70 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-400 dark:focus:bg-slate-900";
+  "w-full rounded-lg border border-control-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20";
 
 const profilePillClass =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 whitespace-nowrap transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-blue-500/40 dark:hover:bg-blue-950/60 dark:hover:text-blue-300";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg border border-hairline-soft bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink whitespace-nowrap transition-colors hover:border-hairline hover:bg-surface-tonal focus:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 export default function Connect() {
   const reduceMotion = useReducedMotion();
@@ -105,16 +105,16 @@ export default function Connect() {
             {SITE.email && (
               <div className={`${cardClass} flex-1 flex items-center justify-between gap-3`}>
                 <div className="flex items-center gap-4 min-w-0">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline-soft bg-surface-subtle text-ink">
                     <Mail size={20} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-0.5">
+                    <h3 className="text-base font-medium text-ink mb-0.5">
                       {ui.email}
                     </h3>
                     <a
                       href={`mailto:${SITE.email}`}
-                      className="text-sm text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 break-all transition-colors"
+                      className="text-sm text-ink-muted hover:text-accent hover:underline break-all transition-colors"
                     >
                       {SITE.email}
                     </a>
@@ -126,10 +126,10 @@ export default function Connect() {
                   onClick={handleCopyEmail}
                   aria-label={copied ? ui.copied : ui.copyEmail}
                   title={copied ? ui.copied : ui.copyEmail}
-                  className={`inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                  className={`inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                     copied
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400"
-                      : "border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-blue-500/40 dark:hover:text-blue-400"
+                      ? "border-positive/30 bg-positive-tint text-positive"
+                      : "border-hairline bg-surface-subtle text-ink-muted hover:border-control-border hover:bg-surface-tonal hover:text-ink"
                   }`}
                 >
                   {copied ? (
@@ -145,14 +145,14 @@ export default function Connect() {
             )}
 
             <div className={`${cardClass} flex-1 flex items-center gap-4`}>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline-soft bg-surface-subtle text-ink">
                 <MapPin size={20} aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-0.5">
+                <h3 className="text-base font-medium text-ink mb-0.5">
                   {ui.locationLabel}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-ink-muted">
                   {t(SITE.location)}
                 </p>
               </div>
@@ -160,11 +160,11 @@ export default function Connect() {
 
             {profiles.length > 0 && (
               <div className={`${cardClass} flex-1 flex items-center gap-4`}>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline-soft bg-surface-subtle text-ink">
                   <Globe size={20} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-2.5">
+                  <h3 className="text-base font-medium text-ink mb-2.5">
                     {ui.profilesLabel}
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
@@ -188,7 +188,7 @@ export default function Connect() {
 
           <div className="lg:col-span-7">
             <div className={`${cardClass} h-full sm:p-8 flex flex-col justify-between`}>
-              <h3 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white mb-6">
+              <h3 className="text-lg sm:text-xl font-medium text-ink mb-6">
                 {ui.sendAMessage}
               </h3>
 
@@ -197,7 +197,7 @@ export default function Connect() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-name"
-                      className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                      className="block text-sm font-medium text-ink"
                     >
                       {ui.nameLabel}
                     </label>
@@ -216,7 +216,7 @@ export default function Connect() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-email"
-                      className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                      className="block text-sm font-medium text-ink"
                     >
                       {ui.email}
                     </label>
@@ -236,7 +236,7 @@ export default function Connect() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="contact-subject"
-                    className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    className="block text-sm font-medium text-ink"
                   >
                     {ui.subjectLabel}
                   </label>
@@ -255,7 +255,7 @@ export default function Connect() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="contact-message"
-                    className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    className="block text-sm font-medium text-ink"
                   >
                     {ui.messageLabel}
                   </label>
@@ -274,14 +274,14 @@ export default function Connect() {
                 {submitted && (
                   <div
                     role="status"
-                    className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
+                    className="flex items-start gap-2.5 rounded-lg border border-positive/25 bg-positive-tint px-4 py-3 text-sm text-positive"
                   >
                     <CheckCircle2 size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
                     <p>
                       {ui.messagePrepared}
                       <a
                         href={`mailto:${SITE.email}`}
-                        className="font-medium underline hover:text-emerald-900 dark:hover:text-emerald-200"
+                        className="font-medium underline hover:opacity-80"
                       >
                         {SITE.email}
                       </a>
@@ -292,7 +292,7 @@ export default function Connect() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-md shadow-blue-600/20 transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-800"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   <Send size={16} aria-hidden="true" />
                   {ui.sendMessage}

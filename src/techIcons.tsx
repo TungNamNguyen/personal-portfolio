@@ -89,7 +89,7 @@ const SupersetIcon = () => (
  */
 const DuckDbIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" width="1.2em" height="1.2em" className="shrink-0">
-    <circle cx="19" cy="19" r="19" className="fill-slate-900" />
+    <circle cx="19" cy="19" r="19" fill="#0b2833" />
     <path
       fill="#FFF100"
       d="M20 16.17h9.16a2.81 2.81 0 0 1 0 5.62H20z"
@@ -122,7 +122,7 @@ export const TECH_ICONS: Record<string, ReactNode> = {
   "Tableau": <IconTableau />,
   // Prep is part of the Tableau suite and carries the same mark.
   "Tableau Prep": <IconTableau />,
-  "Superset": <span className="text-[#484848] dark:text-slate-300"><SupersetIcon /></span>,
+  "Superset": <span className="text-[#484848] dark:text-ink-muted"><SupersetIcon /></span>,
   "Metabase": <IconMetabase />,
   "Postgres": <IconPostgres />,
   /*
@@ -136,7 +136,7 @@ export const TECH_ICONS: Record<string, ReactNode> = {
   "SQL Server": <IconSqlServer />,
   // ClickHouse's yellow is drawn for dark grounds and disappears on the light
   // pill, so the light theme takes the black half of the same brand pair.
-  "ClickHouse": <span className="text-slate-900 dark:text-[#FAFF69]"><IconClickHouse /></span>,
+  "ClickHouse": <span className="text-ink dark:text-[#FAFF69]"><IconClickHouse /></span>,
   // DuckDB's icon in a pill: custom-crafted without the detached gap artifact
   // so the duck silhouette reads cleanly in both themes.
   "DuckDB": <DuckDbIcon />,

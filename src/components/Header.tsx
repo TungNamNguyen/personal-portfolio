@@ -8,7 +8,7 @@ import { useResumeDownload } from "../resumeDownload";
 import { useLang } from "../i18n";
 
 const linkClass =
-  "rounded-sm transition-colors hover:text-blue-600 dark:hover:text-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900";
+  "rounded-sm transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
 /** Highlights whichever section currently occupies the top of the viewport. */
 function useActiveSection() {
@@ -91,29 +91,29 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
         isScrolled || isMobileMenuOpen
-          ? "bg-slate-50/85 dark:bg-slate-900/85 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800 shadow-sm"
+          ? "bg-canvas/85 backdrop-blur-md border-b border-hairline-soft"
           : "bg-transparent border-b border-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr] gap-3 sm:gap-4 px-4 sm:px-6 py-3">
         <a
           href="#home"
-          className={`xl:col-start-1 xl:justify-self-start font-sans font-semibold text-lg tracking-tight whitespace-nowrap text-slate-900 dark:text-white shrink-0 ${linkClass}`}
+          className={`xl:col-start-1 xl:justify-self-start font-serif font-normal text-xl tracking-[-0.01em] whitespace-nowrap text-ink shrink-0 ${linkClass}`}
         >
           {SITE.name}
         </a>
 
-        <nav className="xl:col-start-2 hidden lg:flex items-center lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <nav className="xl:col-start-2 hidden lg:flex items-center lg:gap-4 xl:gap-6 text-sm font-medium text-ink-muted">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               aria-current={activeSection === item.id ? "true" : undefined}
-              className={`whitespace-nowrap ${linkClass} ${
+              className={`relative whitespace-nowrap py-1 ${linkClass} ${
                 activeSection === item.id
-                  ? "text-blue-600 dark:text-blue-400 font-semibold"
+                  ? "text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:bg-primary"
                   : ""
               }`}
             >
@@ -134,7 +134,7 @@ export default function Header() {
               onClick={onResumeClick}
               aria-busy={preparing}
               aria-label={preparing ? ui.preparingResume : ui.downloadResume}
-              className={`hidden sm:inline-flex h-9 sm:h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 text-sm font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-offset-slate-900 ${
+              className={`hidden sm:inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-surface-tonal px-3.5 text-sm font-medium text-ink transition-colors hover:bg-hairline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                 preparing ? "cursor-wait" : ""
               }`}
             >
@@ -151,7 +151,7 @@ export default function Header() {
             ref={toggleButtonRef}
             type="button"
             onClick={() => setIsMobileMenuOpen((open) => !open)}
-            className="lg:hidden flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-offset-slate-900"
+            className="lg:hidden flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-whisper transition-colors hover:bg-surface-subtle hover:border-control-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             aria-label={isMobileMenuOpen ? ui.closeMenu : ui.openMenu}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav"
@@ -171,19 +171,19 @@ export default function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={reduceMotion ? { duration: 0 } : undefined}
-            className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800"
+            className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-canvas border-b border-hairline-soft"
           >
-            <nav className="flex flex-col px-4 sm:px-6 py-4 space-y-3 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <nav className="flex flex-col px-4 sm:px-6 py-4 space-y-1 text-sm font-medium text-ink-muted">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={closeMenu}
                   aria-current={activeSection === item.id ? "true" : undefined}
-                  className={`py-1 ${linkClass} ${
+                  className={`flex min-h-11 items-center rounded-lg px-2.5 ${linkClass} ${
                     activeSection === item.id
-                      ? "text-blue-600 dark:text-blue-400 font-semibold"
-                      : ""
+                      ? "bg-surface-subtle text-ink font-medium"
+                      : "hover:bg-surface-subtle/60"
                   }`}
                 >
                   {t(item.label)}
@@ -200,7 +200,7 @@ export default function Header() {
                     void onResumeClick(e);
                   }}
                   aria-busy={preparing}
-                  className="sm:hidden inline-flex items-center justify-center gap-2 mt-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200"
+                  className="sm:hidden inline-flex min-h-11 items-center justify-center gap-2 mt-3 rounded-lg border border-control-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-subtle"
                 >
                   {preparing ? (
                     <LoaderCircle size={15} aria-hidden="true" className="animate-spin" />

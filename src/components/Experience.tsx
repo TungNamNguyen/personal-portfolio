@@ -56,7 +56,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="py-20 sm:py-24 px-4 bg-slate-100/75 dark:bg-slate-800/35 border-y border-slate-200/70 dark:border-slate-800"
+      className="py-20 sm:py-24 px-4 bg-surface-subtle/75 border-y border-hairline-soft"
     >
       <div className="max-w-6xl mx-auto">
         <SectionHeading subtitle={ui.experienceSubtitle}>
@@ -66,7 +66,7 @@ export default function Experience() {
         <div
           role="tablist"
           aria-label={ui.experienceAndEducation}
-          className="grid grid-cols-2 max-w-md mx-auto mb-10 rounded-xl bg-slate-200/80 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700"
+          className="grid grid-cols-2 max-w-md mx-auto mb-10 rounded-full bg-toggle-track p-1 border border-hairline-soft"
         >
           {tabs.map(({ key, label, count, Icon }, index) => {
             const selected = activeTab === key;
@@ -84,10 +84,10 @@ export default function Experience() {
                 aria-controls={`panel-${key}`}
                 onClick={() => setActiveTab(key)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`relative inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg px-2.5 sm:px-4 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                className={`relative inline-flex min-h-10 items-center justify-center gap-1.5 sm:gap-2 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-toggle-track ${
                   selected
-                    ? "text-blue-600 dark:text-blue-400"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                    ? "text-ink"
+                    : "text-ink-muted hover:text-ink"
                 }`}
               >
                 {selected && (
@@ -95,7 +95,7 @@ export default function Experience() {
                     layoutId={reduceMotion ? undefined : "experience-tab-indicator"}
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-lg bg-white shadow-sm dark:bg-slate-700"
+                    className="absolute inset-0 rounded-full bg-surface shadow-whisper ring-1 ring-ink/10"
                   />
                 )}
                 <span className="relative z-10 inline-flex items-center gap-1.5 sm:gap-2">
@@ -104,8 +104,8 @@ export default function Experience() {
                   <span
                     className={`font-mono text-xs tabular-nums ${
                       selected
-                        ? "text-blue-500/80 dark:text-blue-300/80"
-                        : "text-slate-400 dark:text-slate-500"
+                        ? "text-accent"
+                        : "text-ink-subtle"
                     }`}
                   >
                     {count}
