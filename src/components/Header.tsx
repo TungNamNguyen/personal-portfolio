@@ -134,7 +134,7 @@ export default function Header() {
               onClick={onResumeClick}
               aria-busy={preparing}
               aria-label={preparing ? ui.preparingResume : ui.downloadResume}
-              className={`hidden sm:inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-surface-tonal px-3.5 text-sm font-medium text-ink transition-colors hover:bg-hairline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
+              className={`hidden sm:inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-hairline bg-surface px-2.5 text-sm font-medium text-ink shadow-whisper transition-colors hover:bg-surface-subtle hover:border-control-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                 preparing ? "cursor-wait" : ""
               }`}
             >
