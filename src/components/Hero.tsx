@@ -39,13 +39,13 @@ export default function Hero() {
         className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-7"
       >
         <div className="space-y-3.5">
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.035em] text-ink leading-[1.06]">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[62px] font-normal tracking-[-0.015em] text-ink leading-[1.06]">
             {ui.heroGreeting}
-            {SITE.name}
+            <span className="text-brand">{SITE.name}</span>
           </h1>
 
           <p className="text-lg sm:text-xl font-medium text-muted">
-            {t(SITE.role)} @ <span className="text-brand">{SITE.company}</span>
+            {t(SITE.role)} @ {SITE.company}
           </p>
 
           {openTo && (

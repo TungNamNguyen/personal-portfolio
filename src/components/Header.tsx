@@ -100,7 +100,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto flex items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr] gap-3 sm:gap-4 px-4 sm:px-6 py-3">
         <a
           href="#home"
-          className={`xl:col-start-1 xl:justify-self-start font-display font-semibold text-lg tracking-[-0.03em] whitespace-nowrap text-ink shrink-0 rounded-sm transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas`}
+          className={`xl:col-start-1 xl:justify-self-start font-display font-normal text-xl tracking-[-0.015em] whitespace-nowrap text-ink shrink-0 rounded-sm transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas`}
         >
           {SITE.name}
         </a>

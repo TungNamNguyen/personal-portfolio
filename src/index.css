@@ -33,6 +33,10 @@
 
   --brand: #2563eb;
   --brand-tint: #eff6ff;
+  --violet: #6d28d9;
+  --violet-tint: #f5f3ff;
+  --amber: #b45309;
+  --amber-tint: #fffbeb;
   --success: #047857;
   --success-tint: #ecfdf5;
 
@@ -64,6 +68,10 @@
 
   --brand: #60a5fa;
   --brand-tint: #17253f;
+  --violet: #a78bfa;
+  --violet-tint: #231a3d;
+  --amber: #fbbf24;
+  --amber-tint: #2a1f0d;
   --success: #34d399;
   --success-tint: #0d2920;
 
@@ -77,8 +85,8 @@
 }
 
 @theme {
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cal Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-canvas: var(--canvas);
@@ -99,6 +107,10 @@
 
   --color-brand: var(--brand);
   --color-brand-tint: var(--brand-tint);
+  --color-violet: var(--violet);
+  --color-violet-tint: var(--violet-tint);
+  --color-amber: var(--amber);
+  --color-amber-tint: var(--amber-tint);
   --color-success: var(--success);
   --color-success-tint: var(--success-tint);
 

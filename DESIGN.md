@@ -29,17 +29,22 @@ Personal portfolio for technical recruiters and hiring managers (BI & Data Engin
 | `--color-primary` | `#111111` | `#ffffff` | Committed primary CTA fill |
 | `--color-primary-hover` | `#262626` | `#e4e4e7` | Hover/active state for primary CTA |
 | `--color-on-primary` | `#ffffff` | `#111111` | Labels on primary CTA |
-| `--color-brand` | `#1d4ed8` | `#60a5fa` | Rationed inline link hover and focus accent |
-| `--color-success` | `#047857` | `#34d399` | Semantic verification & status (`openTo`, `Current`, `Verify`, `Copied`) |
-| `--color-success-tint` | `#ecfdf5` | `#0d2920` | Soft fill behind semantic status badges |
+| `--color-brand` | `#2563eb` | `#60a5fa` | Primary brand accent (Hero name, active nav, Data Engineering, company links) |
+| `--color-brand-tint` | `#eff6ff` | `#17253f` | Soft fill for Blue category/icon badges |
+| `--color-violet` | `#6d28d9` | `#a78bfa` | Violet accent (Analytics/Modeling pillar, ML tag, Profiles icon) |
+| `--color-violet-tint` | `#f5f3ff` | `#231a3d` | Soft fill for Violet category/icon badges |
+| `--color-amber` | `#b45309` | `#fbbf24` | Warm Amber accent (Scholarships & Awards) |
+| `--color-amber-tint` | `#fffbeb` | `#2a1f0d` | Soft fill for Scholarships & Awards callout |
+| `--color-success` | `#047857` | `#34d399` | Emerald accent (BI pillar/tag, Location icon, Current/Verify/Copied states) |
+| `--color-success-tint` | `#ecfdf5` | `#0d2920` | Soft fill for Emerald status/category badges |
 | `--color-hairline` | `#e5e7eb` | `#262626` | Card outlines and table dividers |
 | `--color-hairline-soft` | `#f3f4f6` | `#1f1f1f` | Subtle section borders |
 | `--color-control-border` | `#8a8f98` | `#6b6b73` | Form input, outline button, and hovered card borders (>= 3:1 WCAG 1.4.11) |
 
-## Typography (Vietnamese-Native Modern SaaS Stack)
+## Typography (Authentic Cal.com + Vietnamese-Native Stack)
 
-- **Display (`Plus Jakarta Sans`, 600, tight negative tracking `-0.025em` to `-0.035em`)**: Wordmark, Hero H1, Section H2 headings — geometric stand-in for Cal Sans with full Vietnamese diacritic support.
-- **UI & Body (`Inter`, 400/500/600)**: Card titles, navigation, buttons, tabs, body paragraphs, and forms.
+- **Display (`Cal Sans`, native weight 400, `-0.015em` tracking)**: Wordmark, Hero H1, Section H2, and Card H3 headings — authentic Cal.com display font served from Google Fonts with full Vietnamese support.
+- **UI & Body (`Plus Jakarta Sans`, 400/500/600)**: Navigation, buttons, tabs, body paragraphs, descriptions, and forms.
 - **Technical Mono (`JetBrains Mono`, 400/500)**: Tabular counts, dates, grades, and tech tags.
 
 ## Calibrated 3-Tier Hover & Motion System

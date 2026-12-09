@@ -11,6 +11,12 @@ import { COVER_BG, ProjectCover } from "../projectCovers";
 
 type Filter = ProjectTag | "featured" | "all";
 
+const TAG_BADGE_STYLES: Record<ProjectTag, string> = {
+  de: "border-brand/15 bg-brand-tint text-brand",
+  bi: "border-success/15 bg-success-tint text-success",
+  ml: "border-violet/15 bg-violet-tint text-violet"
+};
+
 export default function Projects() {
   const reduceMotion = useReducedMotion();
   const { t, ui } = useLang();
@@ -145,14 +151,14 @@ export default function Projects() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-surface-card border border-hairline px-2.5 py-0.5 text-xs font-medium text-muted"
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${TAG_BADGE_STYLES[tag]}`}
                       >
                         {t(PROJECT_TAGS[tag])}
                       </span>
                     ))}
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-semibold mb-2.5 text-ink leading-snug">
+                  <h3 className="font-display text-lg sm:text-xl font-normal tracking-[-0.01em] mb-2.5 text-ink leading-snug">
                     {project.link ? (
                       <a
                         href={project.link}

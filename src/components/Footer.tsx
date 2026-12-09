@@ -25,7 +25,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-4">
             <div>
-              <h3 className="font-display font-semibold text-lg tracking-[-0.03em] text-white">
+              <h3 className="font-display font-normal text-xl tracking-[-0.015em] text-white">
                 {SITE.name}
               </h3>
               <p className="text-sm font-normal text-[#a1a1aa] mt-0.5">

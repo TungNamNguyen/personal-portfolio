@@ -11,17 +11,20 @@ export default function About() {
     {
       Icon: GitBranch,
       title: ui.pillarEngineeringTitle,
-      description: ui.pillarEngineeringDesc
+      description: ui.pillarEngineeringDesc,
+      iconStyle: "border-brand/15 bg-brand-tint text-brand"
     },
     {
       Icon: Database,
       title: ui.pillarModelingTitle,
-      description: ui.pillarModelingDesc
+      description: ui.pillarModelingDesc,
+      iconStyle: "border-violet/15 bg-violet-tint text-violet"
     },
     {
       Icon: ChartNoAxesCombined,
       title: ui.pillarBiTitle,
-      description: ui.pillarBiDesc
+      description: ui.pillarBiDesc,
+      iconStyle: "border-success/15 bg-success-tint text-success"
     }
   ];
 
@@ -47,7 +50,7 @@ export default function About() {
           </motion.div>
 
           <div className="grid gap-4">
-            {pillars.map(({ Icon, title, description }, index) => (
+            {pillars.map(({ Icon, title, description, iconStyle }, index) => (
               <motion.div
                 key={index}
                 initial={reduceMotion ? false : { opacity: 0, y: 12 }}
@@ -57,11 +60,11 @@ export default function About() {
                 className="rounded-xl border border-hairline bg-surface-card p-6 cal-card-hover"
               >
                 <div className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand-tint text-brand">
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${iconStyle}`}>
                     <Icon size={20} aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="text-base font-semibold text-ink mb-1.5">
+                    <h3 className="font-display text-lg font-normal tracking-[-0.01em] text-ink mb-1.5">
                       {title}
                     </h3>
                     <p className="text-sm leading-relaxed text-body">

@@ -112,7 +112,7 @@ export default function Connect() {
                     <Mail size={20} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-base font-semibold text-ink mb-0.5">
+                    <h3 className="font-display text-base font-normal tracking-[-0.01em] text-ink mb-0.5">
                       {ui.email}
                     </h3>
                     <a
@@ -148,11 +148,11 @@ export default function Connect() {
             )}
 
             <div className={`${infoCardClass} flex-1 flex items-center gap-4`}>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand-tint text-brand">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-success/15 bg-success-tint text-success">
                 <MapPin size={20} aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-base font-semibold text-ink mb-0.5">
+                <h3 className="font-display text-base font-normal tracking-[-0.01em] text-ink mb-0.5">
                   {ui.locationLabel}
                 </h3>
                 <p className="text-sm text-muted">
@@ -163,11 +163,11 @@ export default function Connect() {
 
             {profiles.length > 0 && (
               <div className={`${infoCardClass} flex-1 flex items-center gap-4`}>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand-tint text-brand">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-violet/15 bg-violet-tint text-violet">
                   <Globe size={20} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-semibold text-ink mb-2.5">
+                  <h3 className="font-display text-base font-normal tracking-[-0.01em] text-ink mb-2.5">
                     {ui.profilesLabel}
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
@@ -191,7 +191,7 @@ export default function Connect() {
 
           <div className="lg:col-span-7">
             <div className={`${formCardClass} h-full sm:p-8 flex flex-col justify-between`}>
-              <h3 className="text-lg sm:text-xl font-semibold text-ink mb-6">
+              <h3 className="font-display text-lg sm:text-xl font-normal tracking-[-0.01em] text-ink mb-6">
                 {ui.sendAMessage}
               </h3>
 

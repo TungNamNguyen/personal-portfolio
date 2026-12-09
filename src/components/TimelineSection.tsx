@@ -141,7 +141,7 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
                   •
                 </span>
 
-                <h3 className="text-lg font-semibold text-ink">{t(entry.title)}</h3>
+                <h3 className="font-display text-lg font-normal tracking-[-0.01em] text-ink">{t(entry.title)}</h3>
 
                 {entry.current && (
                   <span className="rounded-full border border-success/20 bg-success-tint px-2.5 py-0.5 text-xs font-medium text-success">
@@ -220,12 +220,12 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
               {entry.awards.map((award, k) => (
                 <li
                   key={k}
-                  className="flex items-start gap-3 rounded-lg border border-hairline bg-surface-card px-4 py-3"
+                  className="flex items-start gap-3 rounded-lg border border-amber/20 bg-amber-tint px-4 py-3"
                 >
                   <Award
                     size={17}
                     aria-hidden="true"
-                    className="mt-0.5 shrink-0 text-brand"
+                    className="mt-0.5 shrink-0 text-amber"
                   />
                   <div className="min-w-0">
                     <p className="text-sm leading-snug text-body">
