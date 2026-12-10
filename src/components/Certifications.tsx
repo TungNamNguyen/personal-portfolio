@@ -32,7 +32,7 @@ export default function Certifications() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: reduceMotion ? 0 : 0.3 }}
-              className="group flex flex-col justify-between rounded-xl border border-hairline bg-surface p-5 sm:p-6 shadow-card cal-card-hover"
+              className="group flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 sm:p-6 shadow-card cal-card-hover"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3 min-w-0">

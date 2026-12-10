@@ -107,9 +107,10 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: reduceMotion ? 0 : 0.3 }}
-                className="group flex flex-col overflow-hidden bg-surface border border-hairline rounded-xl shadow-card cal-card-hover"
+                className="group flex flex-col overflow-hidden bg-surface border border-hairline rounded-2xl shadow-card cal-card-hover"
               >
-                <div className={`aspect-[2/1] shrink-0 overflow-hidden border-b border-hairline ${COVER_BG}`}>
+                <div className="p-2 pb-0">
+                  <div className={`aspect-[2/1] shrink-0 overflow-hidden rounded-xl border border-hairline-soft ${COVER_BG}`}>
                   {project.link ? (
                     <a
                       href={project.link}
@@ -144,6 +145,7 @@ export default function Projects() {
                   ) : (
                     <ProjectCover name={project.cover} />
                   )}
+                  </div>
                 </div>
 
                 <div className={`flex flex-1 flex-col ${visible.length > 4 ? "p-5" : "p-6"}`}>
@@ -224,7 +226,7 @@ export default function Projects() {
             <button
               type="button"
               onClick={() => setFilter("all")}
-              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-hairline bg-surface px-6 py-2.5 text-sm font-semibold text-ink shadow-card transition-all duration-150 hover:-translate-y-[1px] hover:bg-surface-card hover:border-control-border hover:shadow-card-hover active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-hairline bg-surface px-6 py-2.5 text-sm font-semibold text-ink shadow-card transition-all duration-150 hover:-translate-y-[1px] hover:bg-surface-card hover:border-control-border hover:shadow-card-hover active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               {ui.viewAllProjects} ({PROJECTS.length})
             </button>

@@ -27,7 +27,7 @@ export default function Recommendations() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: reduceMotion ? 0 : 0.4 }}
-            className="relative rounded-xl border border-hairline bg-surface-card p-6 sm:p-8"
+            className="relative rounded-2xl border border-hairline bg-surface-card p-6 sm:p-8"
           >
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10">
               <blockquote

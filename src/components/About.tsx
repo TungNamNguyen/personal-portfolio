@@ -57,7 +57,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: reduceMotion ? 0 : 0.3, delay: reduceMotion ? 0 : index * 0.06 }}
-                className="rounded-xl border border-hairline bg-surface-card p-6 cal-card-hover"
+                className="rounded-2xl border border-hairline bg-surface-card p-6 cal-card-hover"
               >
                 <div className="flex items-start gap-4">
                   <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${iconStyle}`}>

@@ -12,7 +12,7 @@ type Props = {
 export default function SectionHeading({ children, subtitle }: Props) {
   return (
     <div className="text-center mb-10 sm:mb-14 space-y-3">
-      <h2 className="font-display text-3xl sm:text-4xl font-normal tracking-[-0.015em] leading-[1.12] text-ink">
+      <h2 className="font-display text-3xl sm:text-[42px] font-normal tracking-[-0.02em] leading-[1.08] text-ink">
         {children}
       </h2>
       {subtitle && (

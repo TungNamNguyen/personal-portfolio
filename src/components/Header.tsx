@@ -91,13 +91,18 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-        isScrolled || isMobileMenuOpen
-          ? "bg-canvas/85 backdrop-blur-md border-b border-hairline"
-          : "bg-transparent border-b border-transparent"
+      className={`fixed top-0 inset-x-0 z-50 transition-[padding] duration-300 ${
+        isScrolled || isMobileMenuOpen ? "px-3 pt-2.5 sm:px-6" : "px-0 pt-0"
       }`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr] gap-3 sm:gap-4 px-4 sm:px-6 py-3">
+      <div
+        className={`mx-auto transition-all duration-300 ${
+          isScrolled || isMobileMenuOpen
+            ? "max-w-6xl rounded-2xl border border-hairline bg-[#f4f4f4]/80 dark:bg-[#171717]/80 backdrop-blur-md shadow-card"
+            : "max-w-7xl border border-transparent bg-transparent"
+        }`}
+      >
+        <div className="flex items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr] gap-3 sm:gap-4 px-4 sm:px-6 py-3">
         <a
           href="#home"
           className={`xl:col-start-1 xl:justify-self-start font-display font-normal text-xl tracking-[-0.015em] whitespace-nowrap text-ink shrink-0 rounded-sm transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas`}
@@ -171,7 +176,7 @@ export default function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={reduceMotion ? { duration: 0 } : undefined}
-            className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-canvas border-b border-hairline"
+            className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-hairline"
           >
             <nav className="flex flex-col px-4 sm:px-6 py-4 space-y-1 text-sm font-medium text-muted">
               {NAV_ITEMS.map((item) => (
@@ -200,7 +205,7 @@ export default function Header() {
                     void onResumeClick(e);
                   }}
                   aria-busy={preparing}
-                  className="sm:hidden inline-flex min-h-11 items-center justify-center gap-2 mt-3 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-all hover:bg-primary-hover active:scale-[0.98]"
+                  className="sm:hidden inline-flex min-h-11 items-center justify-center gap-2 mt-3 rounded-xl bg-primary cal-btn-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-all hover:bg-primary-hover active:scale-[0.98]"
                 >
                   {preparing ? (
                     <LoaderCircle size={15} aria-hidden="true" className="animate-spin" />
@@ -214,6 +219,7 @@ export default function Header() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </header>
   );
 }

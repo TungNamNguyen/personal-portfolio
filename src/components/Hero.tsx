@@ -8,7 +8,7 @@ import { useResumeDownload } from "../resumeDownload";
 import { useLang } from "../i18n";
 
 const buttonBase =
-  "inline-flex w-full sm:w-auto min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
+  "inline-flex w-full sm:w-auto min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm sm:text-base font-semibold transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
 const resumeClass = `${buttonBase} border border-hairline bg-surface text-ink shadow-card hover:-translate-y-[1px] hover:bg-surface-card hover:border-control-border hover:shadow-card-hover active:translate-y-0`;
 
@@ -71,7 +71,7 @@ export default function Hero() {
           <motion.a
             whileTap={reduceMotion ? undefined : { scale: 0.98 }}
             href="#projects"
-            className={`${buttonBase} bg-primary text-on-primary shadow-card hover:-translate-y-[1px] hover:bg-primary-hover hover:shadow-card-hover active:translate-y-0`}
+            className={`${buttonBase} bg-primary text-on-primary cal-btn-primary hover:-translate-y-[1px] hover:bg-primary-hover hover:shadow-card-hover active:translate-y-0`}
           >
             {ui.viewMyWork}
           </motion.a>

@@ -30,7 +30,7 @@ export default function Skills() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: reduceMotion ? 0 : 0.3 }}
-          className="rounded-xl border border-hairline bg-surface p-5 shadow-card sm:p-7"
+          className="rounded-2xl border border-hairline bg-surface p-5 shadow-card sm:p-7"
         >
           <dl className="grid sm:grid-cols-[max-content_1fr]">
             {SKILL_CATEGORIES.map((category, i) => {

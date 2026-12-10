@@ -20,7 +20,7 @@ export default function Footer() {
   ].filter((item) => item.href);
 
   return (
-    <footer className="border-t border-white/10 dark:border-white/15 bg-footer text-[#a1a1aa] pt-14 pb-24 sm:py-14 px-4 transition-colors duration-300">
+    <footer className="rounded-t-3xl border-t border-white/10 dark:border-white/15 bg-footer text-[#a1a1aa] pt-14 pb-24 sm:py-16 px-4 transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-4">

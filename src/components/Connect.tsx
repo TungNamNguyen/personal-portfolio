@@ -10,10 +10,10 @@ import { SITE } from "../constants";
 import { useLang } from "../i18n";
 
 const infoCardClass =
-  "rounded-xl border border-hairline bg-surface-card p-5 sm:p-6 cal-card-hover";
+  "rounded-2xl border border-hairline bg-surface-card p-5 sm:p-6 cal-card-hover";
 
 const formCardClass =
-  "rounded-xl border border-hairline bg-surface p-5 sm:p-6 shadow-card";
+  "rounded-2xl border border-hairline bg-surface p-5 sm:p-6 shadow-card";
 
 const inputClass =
   "w-full rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-soft transition-colors hover:border-control-border focus:border-ink focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ink/10";
@@ -295,7 +295,7 @@ export default function Connect() {
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-on-primary shadow-card transition-all duration-150 hover:-translate-y-[1px] hover:bg-primary-hover hover:shadow-card-hover active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary cal-btn-primary px-6 py-3 text-sm font-semibold text-on-primary transition-all duration-150 hover:-translate-y-[1px] hover:bg-primary-hover hover:shadow-card-hover active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   <Send size={16} aria-hidden="true" />
                   {ui.sendMessage}

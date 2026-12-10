@@ -96,7 +96,7 @@ export function TimelineList({ subtitleIcon, entries }: Props) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: reduceMotion ? 0 : 0.3 }}
-          className="group rounded-xl border border-hairline bg-surface p-5 sm:p-6 shadow-card cal-card-hover"
+          className="group rounded-2xl border border-hairline bg-surface p-5 sm:p-6 shadow-card cal-card-hover"
         >
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-x-6 gap-y-3">
             <div className="min-w-0 flex-1 space-y-1.5">
