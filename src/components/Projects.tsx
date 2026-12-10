@@ -109,7 +109,7 @@ export default function Projects() {
                 transition={{ duration: reduceMotion ? 0 : 0.3 }}
                 className="group flex flex-col overflow-hidden bg-surface border border-hairline rounded-xl shadow-card cal-card-hover"
               >
-                <div className={`aspect-video shrink-0 overflow-hidden border-b border-hairline ${COVER_BG}`}>
+                <div className={`aspect-[2/1] shrink-0 overflow-hidden border-b border-hairline ${COVER_BG}`}>
                   {project.link ? (
                     <a
                       href={project.link}
@@ -146,7 +146,7 @@ export default function Projects() {
                   )}
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
+                <div className={`flex flex-1 flex-col ${visible.length > 4 ? "p-5" : "p-6"}`}>
                   <div className="flex flex-wrap gap-1.5 mb-3">
                     {project.tags.map((tag) => (
                       <span
@@ -202,7 +202,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${ui.open} ${project.title}`}
-                        className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-surface-card border border-hairline px-4 py-2 text-sm font-semibold text-ink transition-all duration-150 group-hover:border-control-border hover:bg-primary hover:text-on-primary hover:border-primary active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                        className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-surface-card border border-hairline px-4 py-2 text-sm font-semibold text-ink transition-all duration-150 hover:bg-primary hover:text-on-primary hover:border-primary active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                       >
                         {isGithub ? (
                           <SiGithub width={15} height={15} aria-hidden="true" />
@@ -224,7 +224,7 @@ export default function Projects() {
             <button
               type="button"
               onClick={() => setFilter("all")}
-              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-control-border bg-surface px-6 py-2.5 text-sm font-semibold text-ink shadow-card transition-all duration-150 hover:-translate-y-[1px] hover:bg-surface-card hover:border-ink hover:shadow-card-hover active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-hairline bg-surface px-6 py-2.5 text-sm font-semibold text-ink shadow-card transition-all duration-150 hover:-translate-y-[1px] hover:bg-surface-card hover:border-control-border hover:shadow-card-hover active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               {ui.viewAllProjects} ({PROJECTS.length})
             </button>

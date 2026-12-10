@@ -10,7 +10,7 @@ import { useLang } from "../i18n";
 const buttonBase =
   "inline-flex w-full sm:w-auto min-h-11 items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
-const resumeClass = `${buttonBase} border border-control-border bg-surface text-ink shadow-card hover:-translate-y-[1px] hover:bg-surface-card hover:border-ink hover:shadow-card-hover active:translate-y-0`;
+const resumeClass = `${buttonBase} border border-hairline bg-surface text-ink shadow-card hover:-translate-y-[1px] hover:bg-surface-card hover:border-control-border hover:shadow-card-hover active:translate-y-0`;
 
 const SOCIALS = [
   { label: "GitHub", href: SITE.github, external: true, Icon: SiGithub },
@@ -44,8 +44,8 @@ export default function Hero() {
             <span className="text-brand">{SITE.name}</span>
           </h1>
 
-          <p className="text-lg sm:text-xl font-medium text-muted">
-            {t(SITE.role)} @ {SITE.company}
+          <p className="text-lg sm:text-xl font-semibold text-ink tracking-[-0.01em]">
+            {t(SITE.role)} <span className="font-normal text-muted">@</span> {SITE.company}
           </p>
 
           {openTo && (
@@ -58,7 +58,7 @@ export default function Hero() {
           )}
         </div>
 
-        <p className="text-base sm:text-lg text-body max-w-2xl mx-auto leading-relaxed">
+        <p className="text-[15px] sm:text-base text-muted max-w-xl mx-auto leading-relaxed">
           {t(SITE.bio)}
         </p>
 

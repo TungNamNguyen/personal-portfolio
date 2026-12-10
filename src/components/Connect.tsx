@@ -16,7 +16,7 @@ const formCardClass =
   "rounded-xl border border-hairline bg-surface p-5 sm:p-6 shadow-card";
 
 const inputClass =
-  "w-full rounded-lg border border-control-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-soft transition-colors focus:border-ink focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ink/10";
+  "w-full rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-soft transition-colors hover:border-control-border focus:border-ink focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ink/10";
 
 const profilePillClass =
   "inline-flex items-center justify-center gap-1.5 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-xs font-medium text-ink whitespace-nowrap shadow-card transition-all duration-150 hover:-translate-y-[1px] hover:border-control-border hover:bg-surface-soft hover:shadow-card-hover active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand";
