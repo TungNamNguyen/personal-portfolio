@@ -110,7 +110,7 @@ export default function Projects() {
                 className="group flex flex-col overflow-hidden bg-surface border border-hairline rounded-2xl shadow-card cal-card-hover"
               >
                 <div className="p-2 pb-0">
-                  <div className={`aspect-[2/1] shrink-0 overflow-hidden rounded-xl border border-hairline-soft ${COVER_BG}`}>
+                  <div className={`relative aspect-[2/1] shrink-0 overflow-hidden rounded-xl border border-hairline ${COVER_BG} after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:ring-1 after:ring-inset after:ring-black/[0.04] dark:after:ring-white/[0.06]`}>
                   {project.link ? (
                     <a
                       href={project.link}
