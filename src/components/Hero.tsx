@@ -44,7 +44,7 @@ export default function Hero() {
             <span className="text-brand">{SITE.name}</span>
           </h1>
 
-          <p className="text-lg sm:text-xl font-semibold text-body tracking-[-0.01em]">
+          <p className="text-lg sm:text-xl font-medium text-body tracking-[-0.01em]">
             {t(SITE.role)} <span className="font-normal text-muted">@</span> {SITE.company}
           </p>
 

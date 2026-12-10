@@ -38,17 +38,22 @@ export default function App() {
         />
       )}
       <Header />
-      <main id="main-content">
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Recommendations />
-        <Certifications />
-        <Connect />
-      </main>
-      <Footer />
+      <div className="bg-footer">
+        <main
+          id="main-content"
+          className="relative z-10 overflow-x-clip rounded-b-3xl bg-canvas dark:border-b dark:border-white/10"
+        >
+          <Hero />
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
+          <Recommendations />
+          <Certifications />
+          <Connect />
+        </main>
+        <Footer />
+      </div>
       <BackToTop />
     </div>
   );
