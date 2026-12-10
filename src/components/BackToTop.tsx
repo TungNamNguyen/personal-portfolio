@@ -37,7 +37,7 @@ export default function BackToTop() {
           whileHover={reduceMotion ? undefined : { y: -2 }}
           whileTap={reduceMotion ? undefined : { scale: 0.94 }}
           transition={{ duration: reduceMotion ? 0 : 0.2 }}
-          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 sm:right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-popover transition-colors hover:bg-surface-card hover:border-control-border focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 sm:right-6 z-40 flex h-11 w-11 items-center justify-center rounded-xl border border-hairline bg-surface text-ink shadow-popover transition-colors hover:bg-surface-card hover:border-control-border focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         >
           <ArrowUp size={20} />
         </motion.button>

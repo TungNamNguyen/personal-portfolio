@@ -19,7 +19,7 @@ const SOCIALS = [
 ].filter((social) => social.href);
 
 const socialLink =
-  "flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full text-muted border border-hairline bg-surface shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface-card hover:text-ink hover:border-control-border hover:shadow-card-hover active:translate-y-0 active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
+  "flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-xl text-body bg-surface-card border border-hairline/70 transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface-strong hover:text-ink hover:border-control-border active:translate-y-0 active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
@@ -97,7 +97,7 @@ export default function Hero() {
           )}
         </motion.div>
 
-        <div className="flex justify-center items-center gap-4 pt-4">
+        <div className="flex justify-center items-center gap-2.5 pt-4">
           {SOCIALS.map(({ label, href, external, Icon }) => (
             <a
               key={label}

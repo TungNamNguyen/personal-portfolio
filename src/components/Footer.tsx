@@ -7,7 +7,7 @@ import { useResumeDownload } from "../resumeDownload";
 import { useLang } from "../i18n";
 
 const socialButtonClass =
-  "flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#d4d4d8] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:text-white active:translate-y-0 active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-footer";
+  "flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-white/[0.06] bg-white/[0.08] text-[#d4d4d8] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/[0.15] hover:border-white/[0.14] hover:text-white active:translate-y-0 active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-footer";
 
 export default function Footer() {
   const { t, ui } = useLang();
@@ -33,7 +33,7 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2.5 pt-1">
+            <div className="flex items-center gap-2 pt-1">
               {socials.map(({ label, href, external, Icon }) => (
                 <a
                   key={label}
