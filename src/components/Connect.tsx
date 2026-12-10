@@ -98,7 +98,7 @@ export default function Connect() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: reduceMotion ? 0 : 0.4 }}
-      className="py-14 sm:py-20 lg:py-24 px-4 bg-canvas"
+      className="py-14 sm:py-20 lg:py-24 px-4"
     >
       <div className="max-w-6xl mx-auto">
         <SectionHeading subtitle={ui.connectBody}>{ui.getInTouch}</SectionHeading>

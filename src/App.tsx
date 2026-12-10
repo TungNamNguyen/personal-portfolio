@@ -41,7 +41,7 @@ export default function App() {
       <div className="bg-footer">
         <main
           id="main-content"
-          className="relative z-10 overflow-x-clip rounded-b-3xl bg-canvas dark:border-b dark:border-white/10"
+          className="relative z-10 overflow-hidden rounded-b-[32px] bg-canvas dark:border-b dark:border-white/10"
         >
           <Hero />
           <About />
